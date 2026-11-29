@@ -61,16 +61,12 @@ The SDK is built in three separate layers, combined and shipped to the customer 
 - **Reuse the shared secure-content platform** through a thin client-specific adapter, instead of re-implementing it.
 - **A narrow public API with dependency injection inside**, so host integration stays simple and internals can change freely.
 
-<!--
-DRAFT TRADE-OFFS: pending Shreya's confirmation, not rendered.
-- Two UX frameworks: wider customer fit, but every UI change is built, tested and shipped twice, and the two can drift apart in behaviour.
-- Headless / UX / host split: clients take only what they need, but the public surface and the test matrix grow (headless, standard UX, customised UX), and each path needs its own docs and support.
-- Customisable UX: brand fit without forking, but every customisation point becomes API that has to stay supported.
-- Shared platform + adapter: less duplicated code, but platform changes have to stay compatible with the client adapter.
-- Narrow API: simpler integration and protected internals, but public API changes are compatibility-sensitive and need careful versioning.
-- Dependency injection: better modularity and testability, at the cost of more integration wiring.
-- Sample host app + integration materials: easier downstream validation, but more release and QA coordination.
--->
+## Trade-offs
+
+- **Two UX frameworks:** more customers can adopt the SDK, but every UI change is built, tested and shipped twice, and the two versions can drift apart.
+- **Separate headless, UX and host layers:** each client takes only what it needs, but the public API is larger and there are three setups to test and document (headless, our UX, customised UX).
+- **Customisable UX:** customers can match their brand without forking, but every customisation point becomes API that has to stay supported.
+- **Narrow public API:** integration stays simple and internals are protected, but any public API change is compatibility-sensitive and needs careful versioning.
 
 ## Results
 

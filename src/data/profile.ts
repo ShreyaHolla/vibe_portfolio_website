@@ -33,10 +33,9 @@ export const toolkit = [
     group: 'Languages',
     items: [
       { name: 'Swift', icon: 'siSwift' },
-      { name: 'Objective-C', mono: 'Oc' },
-      { name: 'C++', icon: 'siCplusplus' },
       { name: 'Python', icon: 'siPython' },
       { name: 'JavaScript', icon: 'siJavascript' },
+      { name: 'Node.js', icon: 'siNodedotjs' },
     ],
   },
   {
