@@ -1,16 +1,19 @@
 :root {
-  /* Version 1 palette: warm beige + violet */
-  --bg: #faf9f6;
-  --surface: #fffdf9;
-  --surface-2: #f3efe7;
-  --fg: #1a1a1a;
-  --muted: #6b6b6b;
-  --border: #e5e2d9;
-  --accent: #7c3aed;
-  --accent-deep: #5b21b6;
-  --accent-soft: #efe7fd;
-  --ink: #1c1330;        /* deep violet-black for contrast sections */
-  --ok: #2d5a4a;         /* v1 green */
+  /* Palette: linen, clay and moss. Natural pigments, no neon. */
+  --bg: #f3efe6;          /* linen */
+  --surface: #faf7f0;     /* paper */
+  --surface-2: #e9e3d6;   /* sand */
+  --fg: #1e1c18;          /* warm ink */
+  --muted: #5f594f;       /* stone */
+  --border: #d9d1c1;
+  --accent: #a4462a;      /* terracotta clay */
+  --accent-deep: #7f3420; /* fired clay */
+  --accent-soft: #efdcd0;
+  --moss: #4a5d43;        /* olive moss */
+  --ink: #1f2a24;         /* deep moss-black for contrast sections */
+  --on-ink: #ece6d8;      /* text on ink */
+  --on-ink-accent: #e3a983; /* soft clay on ink */
+  --ok: #4a5d43;
   --warn: #9a5b00;
   --radius: 22px;
   --maxw: 76rem;
@@ -34,6 +37,17 @@ body {
   line-height: 1.6;
   font-size: 1rem;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Fine paper grain over the whole page, so flat colour reads as a material. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1, h2, h3, h4 {
@@ -158,7 +172,7 @@ img { max-width: 100%; display: block; }
   background: var(--accent);
   color: #fff;
   border-color: var(--accent);
-  box-shadow: 0 14px 28px -12px rgba(124, 58, 237, 0.55);
+  box-shadow: 0 10px 22px -14px rgba(31, 42, 36, 0.45);
 }
 .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
 .btn .arrow { transition: transform 250ms var(--ease); }

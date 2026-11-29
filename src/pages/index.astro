@@ -13,7 +13,7 @@ const job = experience[0];
 // Drop a portrait at public/me.jpg and it replaces the placeholder automatically.
 const hasPhoto = fs.existsSync(new URL('../../public/me.jpg', import.meta.url));
 
-const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
+const projectTones = ['#a4462a', '#4a5d43', '#8a6a3b', '#1f2a24'];
 ---
 
 <Layout intro>
@@ -228,7 +228,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     aspect-ratio: 1;
     top: -28%;
     right: -18%;
-    background: radial-gradient(circle at 35% 35%, #fbd5ff 0%, rgba(167, 139, 250, 0.75) 35%, rgba(124, 58, 237, 0.35) 60%, transparent 72%);
+    background: radial-gradient(circle at 40% 40%, rgba(164, 70, 42, 0.14), rgba(164, 70, 42, 0.05) 45%, transparent 70%);
     animation: drift 18s ease-in-out infinite alternate;
   }
   .orb-b {
@@ -236,7 +236,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     aspect-ratio: 1;
     bottom: -30%;
     left: -12%;
-    background: radial-gradient(circle at 60% 40%, rgba(250, 214, 165, 0.9), rgba(250, 214, 165, 0.3) 45%, transparent 70%);
+    background: radial-gradient(circle at 60% 40%, rgba(74, 93, 67, 0.14), rgba(74, 93, 67, 0.04) 45%, transparent 70%);
     animation: drift 22s ease-in-out infinite alternate-reverse;
   }
   @keyframes drift {
@@ -252,11 +252,11 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgba(124, 58, 237, 0.14), transparent 60%);
+    background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgba(164, 70, 42, 0.05), transparent 60%);
     transition: background 0.2s;
   }
   .hero-meta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--fg); }
-  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #4a7c59; box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.16); }
   .hero-title {
     margin: 1.5rem 0 1.25rem;
     font-size: clamp(2rem, 4.6vw, 3.9rem);
@@ -305,9 +305,9 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     aspect-ratio: 4 / 5;
     border-radius: 200px 200px 28px 28px;
     overflow: hidden;
-    background: linear-gradient(160deg, #efe7fd, #f3efe7);
+    background: var(--surface-2);
     border: 1px solid var(--border);
-    box-shadow: 0 40px 80px -40px rgba(91, 33, 182, 0.45);
+    box-shadow: 0 40px 80px -40px rgba(31, 42, 36, 0.35);
     transition: transform 600ms var(--ease);
   }
   .portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
@@ -318,7 +318,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     place-content: center;
     justify-items: center;
     gap: 0.75rem;
-    border: 2px dashed rgba(124, 58, 237, 0.35);
+    border: 2px dashed rgba(164, 70, 42, 0.35);
     border-radius: inherit;
   }
   .ph-mono { font-family: var(--serif); font-style: italic; font-size: 6rem; color: var(--accent); line-height: 1; }
@@ -333,7 +333,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border);
-    box-shadow: 0 18px 36px -20px rgba(28, 19, 48, 0.4);
+    box-shadow: 0 18px 36px -20px rgba(31, 42, 36, 0.4);
     font-size: 0.8125rem;
     color: var(--muted);
     transition: translate 300ms var(--ease);
@@ -342,7 +342,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   .fc-1 { top: 12%; left: -18%; }
   .fc-2 { bottom: 18%; right: -14%; }
   .fc-3 { bottom: -4%; left: 4%; flex-direction: row; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 500; }
-  .fc-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+  .fc-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #4a7c59; box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.16); }
   @media (max-width: 600px) {
     .fc-1 { left: -4%; }
     .fc-2 { right: -4%; }
@@ -399,14 +399,14 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   /* ---------- Achievements (dark panel) ---------- */
   .dark-panel {
     background: var(--ink);
-    color: #f4f0ff;
+    color: var(--on-ink);
     border-radius: 40px;
     margin-inline: clamp(0.5rem, 1.5vw, 1.25rem);
     padding-block: 7rem;
   }
   .dark-panel .sec-title h2 { color: #fff; }
-  .dark-panel .lower { color: #c4b5fd; }
-  .dark-panel .num { color: #c4b5fd; }
+  .dark-panel .lower { color: var(--on-ink-accent); }
+  .dark-panel .num { color: var(--on-ink-accent); }
   .ach-list { display: grid; }
   .ach {
     display: grid;
@@ -419,11 +419,11 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   }
   .ach:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .ach.no-link { cursor: default; }
-  .ach:hover { padding-inline: 1.25rem; background: rgba(124, 58, 237, 0.18); border-radius: 16px; }
-  .ach-year { font-family: var(--display); font-size: 2rem; color: #c4b5fd; line-height: 1; }
-  .ach .eyebrow { color: rgba(244, 240, 255, 0.6); }
+  .ach:hover { padding-inline: 1.25rem; background: rgba(236, 230, 216, 0.07); border-radius: 16px; }
+  .ach-year { font-family: var(--display); font-size: 2rem; color: var(--on-ink-accent); line-height: 1; }
+  .ach .eyebrow { color: rgba(236, 230, 216, 0.62); }
   .ach h3 { margin: 0.4rem 0 0.5rem; font-size: clamp(1.4rem, 2.6vw, 2rem); color: #fff; }
-  .ach p { margin: 0; color: rgba(244, 240, 255, 0.72); max-width: 42rem; }
+  .ach p { margin: 0; color: rgba(236, 230, 216, 0.78); max-width: 42rem; }
   .ach-badge {
     white-space: nowrap;
     padding: 0.4rem 0.85rem;
@@ -448,7 +448,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
-    box-shadow: 0 -10px 40px -20px rgba(28, 19, 48, 0.25);
+    box-shadow: 0 -10px 40px -20px rgba(31, 42, 36, 0.25);
     transition: transform 400ms var(--ease);
   }
   @media (min-width: 860px) { .proj { grid-template-columns: 1.15fr 0.85fr; min-height: 26rem; } }
@@ -458,7 +458,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   .proj-logo {
     width: 3.5rem; height: 3.5rem;
     border-radius: 16px;
-    box-shadow: 0 10px 24px -12px rgba(28, 19, 48, 0.45);
+    box-shadow: 0 10px 24px -12px rgba(31, 42, 36, 0.45);
   }
   .proj-logo.mono {
     display: grid; place-items: center;
@@ -509,20 +509,20 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     position: relative;
     overflow: hidden;
     border-radius: 40px;
-    background: linear-gradient(140deg, var(--accent) 0%, var(--accent-deep) 70%);
+    background: var(--moss);
     color: #fff;
     padding-block: 6rem;
   }
   .orb-c {
     width: 40rem; aspect-ratio: 1;
     right: -12rem; top: -16rem;
-    background: radial-gradient(circle, rgba(251, 213, 255, 0.55), transparent 65%);
+    background: radial-gradient(circle, rgba(236, 230, 216, 0.10), transparent 65%);
   }
   .contact { position: relative; display: grid; gap: 3rem; }
   @media (min-width: 960px) { .contact { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; } }
   .num-light { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
   .contact h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 5rem); text-transform: uppercase; margin: 1rem 0 1.25rem; line-height: 0.95; }
-  .contact h2 .serif { text-transform: none; color: #fbd5ff; }
+  .contact h2 .serif { text-transform: none; color: #f1d2bd; }
   .contact-copy > p { max-width: 32rem; opacity: 0.88; font-size: 1.1rem; margin: 0 0 2rem; }
   .big-mail {
     display: inline-block;
@@ -557,7 +557,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .contact-form button { justify-self: start; cursor: pointer; margin-top: 0.25rem; }
   .contact-form button[disabled] { opacity: 0.6; cursor: progress; }
-  .form-note { margin: 0; font-size: 0.875rem; line-height: 1.5; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background: rgba(124, 58, 237, 0.08); }
+  .form-note { margin: 0; font-size: 0.875rem; line-height: 1.5; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background: rgba(164, 70, 42, 0.08); }
   .form-note[data-tone='ok'] { background: rgba(22, 163, 74, 0.1); }
   .form-note[data-tone='warn'] { background: rgba(217, 119, 6, 0.12); }
 
