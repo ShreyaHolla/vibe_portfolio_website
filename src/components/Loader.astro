@@ -1,17 +1,110 @@
 ---
 // Intro screen shown once per browser session on the home page.
 // Hidden when JS is off, on repeat visits, and for reduced-motion users.
----
+//
+// Scene: lavender stems grow out of circuit-board roots, bloom, and sway,
+// while a faint node network links the flower tips. Generated here with a
+// seeded random so the markup is identical on every build.
 
+const W = 1440;
+const BASE = 760;
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const r = (a: number, b: number) => a + rand() * (b - a);
+const pick = <T,>(arr: T[]) => arr[Math.floor(rand() * arr.length)];
+const shades = ['#7c3aed', '#8b5cf6', '#a78bfa', '#9f7aea', '#b794f4', '#6d28d9'];
+
+const back = [70, 150, 235, 300, 380, 470, 560, 640, 720, 800, 880, 965, 1050, 1130, 1210, 1290, 1370];
+const front = [30, 110, 195, 270, 420, 515, 600, 760, 845, 925, 1010, 1095, 1170, 1250, 1330, 1410];
+const plants = [...back.map((x) => [x, 0]), ...front.map((x) => [x, 1])];
+const stems = plants.map(([x0, row], i) => {
+  const x = x0 + r(-18, 18);
+  const h = row ? r(190, 330) : r(340, 540);
+  const lean = r(-50, 50);
+  const tipX = x + lean;
+  const tipY = BASE - h;
+  const cx = x + lean * 0.15;
+  const cy = BASE - h * 0.55;
+  const d = `M${x.toFixed(1)} ${BASE} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`;
+  // Florets sit on the top 38% of the stem (quadratic Bezier sampling).
+  const at = (t: number) => {
+    const mt = 1 - t;
+    return [mt * mt * x + 2 * mt * t * cx + t * t * tipX, mt * mt * BASE + 2 * mt * t * cy + t * t * tipY];
+  };
+  const florets: { x: number; y: number; rot: number; rx: number; ry: number; fill: string; delay: number }[] = [];
+  const n = Math.round(r(18, 26));
+  for (let k = 0; k < n; k++) {
+    const t = 0.55 + (k / (n - 1)) * 0.45;
+    const [fx, fy] = at(t);
+    const side = k % 2 ? 1 : -1;
+    const size = (row ? 0.85 : 1) * (1 - (k / n) * 0.5);
+    florets.push({
+      x: fx + side * r(4, 8) * size,
+      y: fy,
+      rot: side * r(20, 45),
+      rx: 6 * size,
+      ry: 9.5 * size,
+      fill: pick(shades),
+      delay: 0.5 + (i % 17) * 0.025 + k * 0.035,
+    });
+  }
+  // Circuit root: down from the stem base, a right-angle jog, ending in a node.
+  const jog = r(-70, 70);
+  const drop1 = r(18, 40);
+  const drop2 = r(40, 90);
+  const root = `M${x.toFixed(1)} ${BASE} V${(BASE + drop1).toFixed(1)} H${(x + jog).toFixed(1)} V${(BASE + drop1 + drop2).toFixed(1)}`;
+  return {
+    d, root, florets,
+    node: [x + jog, BASE + drop1 + drop2],
+    tip: [tipX, tipY],
+    base: x,
+    sway: r(2.6, 4.2),
+    swayDelay: -r(0, 4),
+    growDelay: (i % 17) * 0.03,
+    row,
+  };
+});
+// Network: link each tip to its neighbour, and a few longer hops.
+// Only the back row is networked, so the lines stay above the flowers.
+const links: [number, number][] = [];
+for (let i = 0; i < back.length - 1; i++) links.push([i, i + 1]);
+---
 <div class="loader" aria-hidden="true">
   <div class="l-orb o1"></div>
   <div class="l-orb o2"></div>
   <div class="l-orb o3"></div>
   <div class="l-orb o4"></div>
-  <div class="glass g1"></div>
-  <div class="glass g2"></div>
-  <div class="glass g3"></div>
-  <div class="glass g4"></div>
+  <svg class="garden" viewBox={`0 0 ${W} 900`} preserveAspectRatio="xMidYMax slice">
+    <g class="net">
+      {links.map(([a, b], i) => (
+        <line
+          x1={stems[a].tip[0]} y1={stems[a].tip[1]} x2={stems[b].tip[0]} y2={stems[b].tip[1]}
+          pathLength="1" style={`--d:${(1.05 + i * 0.03).toFixed(2)}s`}
+        />
+      ))}
+    </g>
+    <g class="roots">
+      <line class="bus" x1="0" y1={BASE} x2={W} y2={BASE} pathLength="1" />
+      {stems.filter((s) => !s.row).map((s) => (
+        <g>
+          <path class="trace" d={s.root} pathLength="1" />
+          <path class="pulse" d={s.root} pathLength="1" style={`--pd:${(1 + s.growDelay * 3).toFixed(2)}s`} />
+          <circle class="node" cx={s.node[0]} cy={s.node[1]} r="4.5" />
+        </g>
+      ))}
+    </g>
+    {stems.map((s) => (
+      <g class="stem" style={`transform-origin:${s.base.toFixed(1)}px ${BASE}px;--sw:${s.sway.toFixed(2)}s;--swd:${s.swayDelay.toFixed(2)}s`}>
+        <path class="stalk" d={s.d} pathLength="1" style={`--gd:${s.growDelay.toFixed(2)}s`} />
+        {s.florets.map((f) => (
+          <g transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.rot.toFixed(0)})`}>
+            <ellipse class="fl" rx={f.rx.toFixed(1)} ry={f.ry.toFixed(1)} fill={f.fill} style={`--d:${f.delay.toFixed(2)}s`} />
+          </g>
+        ))}
+        {!s.row && <circle class="tip" cx={s.tip[0]} cy={s.tip[1]} r="3.2" />}
+      </g>
+    ))}
+  </svg>
   <div class="glass loader-card">
     <p class="loader-name"><span>Shreya V Holla</span></p>
     <p class="loader-role"><span>Software Engineer · iOS &amp; AI</span></p>
@@ -39,7 +132,7 @@
   if (root.classList.contains('loading')) {
     const count = document.querySelector<HTMLElement>('[data-count]');
     const bar = document.querySelector<HTMLElement>('[data-bar]');
-    const duration = 1500;
+    const duration = 2000;
     const start = performance.now();
     const finish = () => {
       root.classList.add('loaded');
@@ -91,25 +184,66 @@
     to { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); }
   }
 
-  /* Frosted panels. */
+  /* Frosted glass, used by the centre card. */
   .glass {
     position: absolute;
     border-radius: 28px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
     border: 1px solid rgba(255, 255, 255, 0.7);
     box-shadow: 0 30px 60px -20px rgba(76, 29, 149, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    backdrop-filter: blur(22px) saturate(160%);
-    animation: g-in 1.1s var(--ease) backwards;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    animation: g-in 1.1s var(--ease) 0.2s backwards;
     transition: transform 1.1s var(--ease), opacity 0.8s var(--ease);
   }
-  .g1 { width: min(30vw, 340px); aspect-ratio: 4 / 5; left: 8%; top: 12%; --r: -10deg; transform: rotate(var(--r)); animation-delay: 60ms; }
-  .g2 { width: min(24vw, 260px); aspect-ratio: 1; right: 9%; top: 10%; border-radius: 50%; --r: 0deg; animation-delay: 160ms; }
-  .g3 { width: min(36vw, 420px); aspect-ratio: 16 / 9; right: 6%; bottom: 9%; --r: 8deg; transform: rotate(var(--r)); animation-delay: 240ms; }
-  .g4 { width: min(18vw, 200px); aspect-ratio: 1; left: 14%; bottom: 10%; border-radius: 40px; --r: 14deg; transform: rotate(var(--r)); animation-delay: 320ms; }
-  @keyframes g-in {
-    from { opacity: 0; transform: translateY(40px) rotate(calc(var(--r, 0deg) - 6deg)) scale(0.92); }
+  @keyframes g-in { from { opacity: 0; transform: translateY(30px) scale(0.94); } }
+
+  /* Lavender growing from circuit roots. */
+  .garden { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .stem { transform-box: view-box; animation: sway var(--sw) ease-in-out var(--swd) infinite alternate; }
+  @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+  .stalk {
+    fill: none;
+    stroke: #7d8f6c;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s var(--ease) var(--gd) forwards;
   }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .fl {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: bloom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) forwards;
+  }
+  @keyframes bloom { from { opacity: 0; transform: scale(0); } to { opacity: 0.92; transform: scale(1); } }
+  .tip { fill: #fff; stroke: var(--accent); stroke-width: 1.6; opacity: 0; animation: fade-in 0.4s ease 1.4s forwards; }
+  .net line {
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-opacity: 0.28;
+    stroke-dasharray: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.7s var(--ease) var(--d) forwards;
+  }
+  .bus { stroke: rgba(124, 58, 237, 0.35); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.8s var(--ease) forwards; }
+  .trace { fill: none; stroke: rgba(124, 58, 237, 0.4); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.6s var(--ease) 0.2s forwards; }
+  .pulse {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 0.12 1;
+    stroke-dashoffset: 1.12;
+    opacity: 0;
+    animation: flow 1.2s linear var(--pd) infinite;
+  }
+  @keyframes flow { 0% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 1; } }
+  .node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; opacity: 0; animation: fade-in 0.4s ease 0.6s forwards; }
+  @keyframes fade-in { to { opacity: 1; } }
 
   .loader-card {
     position: relative;
@@ -153,16 +287,10 @@
     transition: opacity 0.9s var(--ease) 0.25s;
   }
   html.loaded .l-orb { transform: scale(1.4); opacity: 0; transition: transform 1.1s var(--ease), opacity 1s var(--ease); }
-  html.loaded .g1 { transform: translate(-30vw, -20vh) rotate(-24deg); opacity: 0; }
-  html.loaded .g2 { transform: translate(25vw, -25vh) scale(0.8); opacity: 0; }
-  html.loaded .g3 { transform: translate(25vw, 25vh) rotate(20deg); opacity: 0; }
-  html.loaded .g4 { transform: translate(-25vw, 25vh) rotate(30deg); opacity: 0; }
+  html.loaded .garden { transform: translateY(6vh) scale(1.04); transition: transform 1.1s var(--ease); }
   html.loaded .loader-card { transform: scale(1.06); opacity: 0; }
 
   @media (max-width: 640px) {
-    .g1 { width: 46vw; left: -6%; top: 8%; }
-    .g2 { width: 34vw; right: -4%; top: 14%; }
-    .g3 { width: 60vw; right: -12%; bottom: 8%; }
-    .g4 { width: 28vw; left: 4%; bottom: 14%; }
+    html.loading .loader, html.loaded .loader { place-items: start center; padding-top: 16vh; }
   }
 </style>
