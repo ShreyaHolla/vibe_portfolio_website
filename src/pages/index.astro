@@ -192,7 +192,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
             <li><a href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a></li>
           </ul>
         </div>
-        <form class="contact-form reveal" action="https://formspree.io/f/mvzbyedj" method="POST">
+        <form class="contact-form reveal" action={`https://formspree.io/f/${profile.formspreeId}`} method="POST">
           <p class="form-title">Send a message</p>
           <label><span>Name</span><input name="name" type="text" autocomplete="name" required /></label>
           <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>

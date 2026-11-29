@@ -8,6 +8,9 @@ export const profile = {
   location: 'Bengaluru, India',
   availability: 'Open to software engineering roles in Bengaluru, across Europe, or remote.',
   email: 'shreyavholla@gmail.com',
+  // Formspree form ID for the contact form. Where messages are delivered is set in the
+  // Formspree dashboard (form Settings -> target email), not here.
+  formspreeId: 'mvzbyedj',
   links: {
     // Confirmed by Shreya.
     github: 'https://github.com/ShreyaHolla',
