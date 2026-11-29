@@ -1,16 +1,15 @@
 // Single source of truth for profile content.
-// Everything here comes from the resume. Items marked TODO need Shreya's input.
+// Everything here comes from the resume or from Shreya directly.
 
 export const profile = {
   name: 'Shreya V Holla',
   role: 'Software Engineer',
   focus: 'iOS & AI',
   location: 'Bengaluru, India',
-  // TODO: confirm relocation / remote preference wording for European roles.
-  availability: 'Open to software engineering roles at product companies and startups, including in Europe.',
+  availability: 'Open to software engineering roles in Bengaluru, across Europe, or remote.',
   email: 'shreyavholla@gmail.com',
   links: {
-    // The resume lists github.com/shreyavholla; the active account appears to be ShreyaHolla. TODO: confirm.
+    // Confirmed by Shreya.
     github: 'https://github.com/ShreyaHolla',
     linkedin: 'https://www.linkedin.com/in/shreyavholla',
   },
@@ -146,9 +145,9 @@ export const achievements = [
     org: 'Synchronoss Technologies',
     // Confirmed by Shreya: 2026 (the resume says 2025).
     year: '2026',
-    detail: 'Led a team to build DocSense, an AI document-intelligence feature for SyncDrive iOS (OCR, summarization, smart search and Ask AI), finishing as a finalist among 37 teams.',
+    detail: 'Part of the team that built DocSense, an AI document-intelligence feature for SyncDrive iOS (OCR, summarization, smart search and Ask AI), finishing as a finalist among 37 teams.',
     highlight: 'Finalist · 37 teams',
-    link: '',
+    link: '/work/docsense',
   },
   {
     kind: 'Hackathon',

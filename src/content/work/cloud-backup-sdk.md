@@ -23,14 +23,16 @@ The Backup Content feature was part of the core Verizon Cloud app. Bringing it i
 ## Architecture
 
 ```text
-My Verizon app ──▶ Backup SDK public API
-                     ├─ Views (SwiftUI)
-                     ├─ ViewModels ◀── Combine publishers ──┐
-                     └─ Backup services / data layer ───────┘
+My Verizon app (host) ──▶ Backup SDK public API
+  account offers,          ├─ Views (SwiftUI)
+  provisioning             ├─ ViewModels ◀── Combine publishers ──┐
+                           └─ Backup execution & status ──────────┘
 ```
 
-> **TODO (Shreya):** add how backup state is modelled, how long-running backup work is handled, and how the SDK talks to the host app.
+- Integrated backup into an **existing host-app experience** to reach users who had not yet started backing up.
+- Kept **account-offer and provisioning decisions in the host app**, with **backup execution and status handled through the SDK**.
+- Tested both **first-time and subsequent/background backups**, tracking runtime and device-resource behaviour.
 
-## Results
+## Outcome
 
-> **TODO (Shreya):** add any outcome you can share (adoption, release, stability, reuse).
+Backup became available through another customer-facing surface, reusing an existing cloud capability instead of rebuilding it.

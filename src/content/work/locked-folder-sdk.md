@@ -25,25 +25,52 @@ Locked Folder (Private Folder) lived inside a large, monolithic cloud app. The g
 
 ## Architecture
 
-A simplified view of how the pieces fit together:
+The SDK is built in three separate layers, combined and shipped to the customer as one package:
+
+1. **Headless core (data layer):** the business logic, authentication, security configuration and content flows, with no UI.
+2. **Customisable UX layer:** ready-made screens on top of the core, available in two UI framework options and open to customer branding.
+3. **Host application:** the customer's app, which supplies presentation callbacks and integration configuration.
 
 ```text
-┌──────────────────────────┐        ┌──────────────────────────┐
-│   Verizon Protect (host) │        │   Cloud app (original)   │
-└────────────┬─────────────┘        └────────────┬─────────────┘
-             │  public SDK API (SPM package)      │
-             ▼                                    ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Locked Folder SDK                        │
-│  UX layer (SwiftUI, MVVM-C)  ·  Provisioning & auth  ·  Data │
-└─────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────┐
+│        Host application (e.g. Verizon Protect) │
+│   presentation callbacks · integration config  │
+└───────────────┬───────────────────────────────┘
+                │  small public interface
+┌───────────────▼───────────────────────────────┐
+│  Customisable UX layer  (two UI framework     │
+│  options, brandable; optional)                │
+├───────────────────────────────────────────────┤
+│  Headless core: data, auth, security config,  │
+│  content flows  (dependency-injected parts)   │
+└───────────────┬───────────────────────────────┘
+                │  client-specific adapter
+┌───────────────▼───────────────────────────────┐
+│        Shared secure-content platform          │
+└───────────────────────────────────────────────┘
 ```
 
-> **TODO (Shreya):** add the real module boundaries, how the host app injects dependencies, and how the SDK is versioned and released.
+- Built a **client-specific SDK layer over a reusable secure-content platform**, keeping authentication, security configuration and content-flow implementation behind a small public interface.
+- The host app supplies **presentation callbacks and integration configuration**; internal components are assembled behind **dependency-injection boundaries**.
+- Releases were packaged with a **sample host app and integration materials** for downstream testing.
 
 ## Key decisions
 
-> **TODO (Shreya):** 2–4 decisions with the trade-off behind each. For example: why SPM over other distribution options, how you drew the line between SDK and host responsibilities, how auth is handed over from the host.
+- **Two UX frameworks instead of one**, so customers on different UI stacks could adopt the SDK without friction.
+- **Headless core, UX and host kept separate**, so each client gets exactly what it needs: clients with their own UI use the headless SDK directly, others use our UX as-is, and others use a customised version of it.
+- **Reuse the shared secure-content platform** through a thin client-specific adapter, instead of re-implementing it.
+- **A narrow public API with dependency injection inside**, so host integration stays simple and internals can change freely.
+
+<!--
+DRAFT TRADE-OFFS: pending Shreya's confirmation, not rendered.
+- Two UX frameworks: wider customer fit, but every UI change is built, tested and shipped twice, and the two can drift apart in behaviour.
+- Headless / UX / host split: clients take only what they need, but the public surface and the test matrix grow (headless, standard UX, customised UX), and each path needs its own docs and support.
+- Customisable UX: brand fit without forking, but every customisation point becomes API that has to stay supported.
+- Shared platform + adapter: less duplicated code, but platform changes have to stay compatible with the client adapter.
+- Narrow API: simpler integration and protected internals, but public API changes are compatibility-sensitive and need careful versioning.
+- Dependency injection: better modularity and testability, at the cost of more integration wiring.
+- Sample host app + integration materials: easier downstream validation, but more release and QA coordination.
+-->
 
 ## Results
 

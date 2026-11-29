@@ -9,7 +9,7 @@ const work = defineCollection({
     title: z.string(),
     summary: z.string(),
     kind: z.enum(['Professional', 'Personal', 'Hackathon']),
-    status: z.enum(['Shipped', 'In progress', 'Planned']),
+    status: z.enum(['Shipped', 'In progress', 'Planned', 'Prototype']),
     period: z.string().optional(),
     role: z.string().optional(),
     platform: z.string().optional(),

@@ -35,4 +35,9 @@ AgeVerification use case (domain)   ◀── feature flag
 Verification service (data, async/await) ──▶ DeclaredAgeRange API
 ```
 
-> **TODO (Shreya):** add how the flag rollout was staged and how edge cases (no response, declined, errors) are handled.
+## Rollout and edge cases
+
+- A **remotely controlled feature gate** plus an **effective-date eligibility rule** kept the new verification flow separate from the existing experience.
+- The release was **rolled out progressively** rather than switched on for everyone at once.
+- The flow distinguishes **age bands and parental-consent states**. Unknown or unavailable age responses follow a defined **non-blocking fallback**, and verification state isn't assumed to carry over to another device.
+- **Significant app changes** can require a fresh verification or consent check.

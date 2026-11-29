@@ -17,5 +17,3 @@ featured: true
 - **Reduced the backup failure rate** by pairing a Combine-based reactive pipeline with async/await error recovery.
 - Improved engagement with **APNs push notification workflows** for timely backup and security alerts.
 - Resolved App Store Connect security tickets, keeping the UX aligned with Apple's Human Interface Guidelines.
-
-> **TODO (Shreya):** add the before/after backup failure rate if you can share it, and a screenshot of the redesigned Home screen.

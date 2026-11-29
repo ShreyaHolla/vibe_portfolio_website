@@ -1,13 +1,13 @@
 ---
 title: Tempo
-summary: A health app, currently being designed and built. Case study coming soon.
+summary: A health app, currently a work in progress. Case study coming soon.
 kind: Personal
-status: Planned
+status: In progress
 role: Solo iOS engineer
 platform: iOS
 stack: [Swift, SwiftUI]
 tone: "#c2410c"
-order: 3
+order: 4
 ---
 
-> **Placeholder.** This page will hold the Tempo case study: architecture, system design and key decisions. Details to be added by Shreya.
+Tempo is **a work in progress**. The case study (architecture, system design and key decisions) will be added here as the app takes shape.

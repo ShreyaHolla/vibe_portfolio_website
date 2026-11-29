@@ -1,6 +1,6 @@
 ---
 title: TravelVault
-summary: A personal cloud that connects with travel apps to securely store and manage travel documents, itineraries and memories. Won 1st place at the Synchronoss Innovation Jam 2024.
+summary: A concept for one personal cloud for travel documents, itineraries and memories, connected to travel apps. Won 1st place at the Synchronoss Innovation Jam 2024. In progress.
 kind: Hackathon
 status: In progress
 period: 2024 – Present
@@ -19,14 +19,13 @@ Travel documents, bookings and trip memories end up scattered across apps, email
 
 I led the team that presented TravelVault at the Synchronoss Innovation Jam 2024, where it won **1st place**. I'm now developing it further as a standalone app.
 
-## Architecture
+## Where it stands
 
-> **TODO (Shreya):** add the app's module structure, how travel-app integrations work, and how documents are stored and secured.
+TravelVault is **still in progress**. What exists today is the concept and the hackathon prototype; the standalone app is being designed.
 
-## System design
+- **Concept:** one place for travel documents, itineraries and photos, connected to travel apps through an SDK/API layer and backed by cloud storage.
+- **Storage and access:** secure cloud storage with access controls, described at a high level. The detailed security design is still to come.
+- **Sync:** cross-device sync is a goal; access currently assumes an internet connection.
+- **Import:** uploading travel documents and photos, and pulling travel information in through APIs.
 
-> **TODO (Shreya):** sync model, offline access, encryption approach, and import pipeline.
-
-## Status
-
-Placeholder until the standalone build is ready to show.
+More detail will follow as the build takes shape.

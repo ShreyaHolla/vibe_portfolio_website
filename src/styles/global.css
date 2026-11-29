@@ -138,6 +138,7 @@ img { max-width: 100%; display: block; }
 .status.shipped { color: var(--ok); }
 .status.in-progress { color: var(--accent); }
 .status.planned { color: var(--warn); }
+.status.prototype { color: var(--accent-deep); }
 
 .btn {
   display: inline-flex;
