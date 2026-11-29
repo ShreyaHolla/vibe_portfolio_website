@@ -13,10 +13,6 @@ const job = experience[0];
 // Drop a portrait at public/me.jpg and it replaces the placeholder automatically.
 const hasPhoto = fs.existsSync(new URL('../../public/me.jpg', import.meta.url));
 
-const ticker = [
-  ...highlights.map((h) => `${h.value} ${h.label}`),
-  'Swift', 'SwiftUI', 'MVVM-C', 'Swift Concurrency', 'Modular SDKs',
-];
 const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
 ---
 
@@ -59,17 +55,6 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     </div>
     <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">↓</a>
   </section>
-
-  <!-- TICKER -->
-  <div class="ticker" aria-label="Highlights">
-    <div class="ticker-track">
-      {[0, 1].map((k) => (
-        <ul aria-hidden={k === 1 ? 'true' : undefined}>
-          {ticker.map((t) => <li>{t}<span class="sep">●</span></li>)}
-        </ul>
-      ))}
-    </div>
-  </div>
 
   <!-- 01 PROJECTS -->
   <section id="projects" class="section block">
@@ -351,27 +336,6 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
     .fc-2 { right: -4%; }
   }
 
-  /* ---------- Ticker ---------- */
-  .ticker {
-    background: var(--accent);
-    color: #fff;
-    overflow: hidden;
-    padding-block: 1.1rem;
-    transform: rotate(-1.5deg);
-    margin: 1rem -1rem;
-  }
-  .ticker-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-  .ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
-  .ticker li {
-    font-family: var(--display);
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    text-transform: uppercase;
-    white-space: nowrap;
-    display: flex; align-items: center;
-  }
-  .sep { font-size: 0.6em; margin-inline: 1.5rem; opacity: 0.7; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
   /* ---------- Shared ---------- */
   .block { padding-block: 7rem; }
   .section + .section { border-top: 0; }
@@ -570,7 +534,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   .contact-form button { justify-self: start; cursor: pointer; margin-top: 0.25rem; }
 
   @media (prefers-reduced-motion: reduce) {
-    .orb, .ticker-track, .scroll-cue, .line > span, .hero-sub, .actions, .portrait-wrap { animation: none !important; }
+    .orb, .scroll-cue, .line > span, .hero-sub, .actions, .portrait-wrap { animation: none !important; }
     .rot-word { transition: none; }
     .proj { position: relative; top: 0; }
   }
