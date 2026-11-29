@@ -2,16 +2,22 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
+import NetworkStatus from '../components/NetworkStatus.astro';
+import { profile } from '../data/profile';
 
 interface Props {
   title?: string;
   description?: string;
+  intro?: boolean;
 }
 
 const {
-  title = 'Shreya V Holla – Portfolio',
-  description = 'Portfolio of Shreya V Holla – designer & developer crafting thoughtful digital experiences.',
+  title = `${profile.name} – ${profile.role}`,
+  description = profile.headline,
+  intro = false,
 } = Astro.props as Props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!DOCTYPE html>
@@ -21,19 +27,64 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#faf9f6" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@500&f[]=cabinet-grotesk@100,400&display=swap"
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=cabinet-grotesk@400,500,700&display=swap"
       rel="stylesheet"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="site-wrapper">
-      <Header />
-      <main id="main-content" class="site-main">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    {intro && <Loader />}
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <NetworkStatus />
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal sections as they scroll into view.
+      const els = document.querySelectorAll('.reveal');
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+
+      // Header gets a solid background once the page scrolls.
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', scrollY > 24);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Gentle parallax for elements marked data-speed (decorative only).
+      const para = [...document.querySelectorAll<HTMLElement>('[data-speed]')];
+      if (!reduce && para.length) {
+        let ticking = false;
+        const update = () => {
+          for (const el of para) el.style.translate = `0 ${(scrollY * Number(el.dataset.speed)).toFixed(1)}px`;
+          ticking = false;
+        };
+        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+      }
+    </script>
   </body>
 </html>
-

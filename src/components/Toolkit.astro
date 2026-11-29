@@ -1,0 +1,87 @@
+---
+import * as icons from 'simple-icons';
+import { toolkit } from '../data/profile';
+
+type Icon = { path: string; hex: string; title: string };
+const lookup = icons as unknown as Record<string, Icon>;
+
+// Very light brand colours (e.g. Charles Proxy) disappear on a light tile; fall back to the text colour.
+const brandColor = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.7 ? 'var(--fg)' : `#${hex}`;
+};
+---
+
+<div class="toolkit">
+  {toolkit.map((g) => (
+    <div class="group">
+      <p class="eyebrow">{g.group}</p>
+      <ul class="tiles">
+        {g.items.map((item) => {
+          const icon = 'icon' in item && item.icon ? lookup[item.icon] : undefined;
+          return (
+            <li class="tool" style={icon ? `--brand:${brandColor(icon.hex)}` : undefined}>
+              <span class="logo" aria-hidden="true">
+                {icon ? (
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d={icon.path} fill="currentColor" /></svg>
+                ) : (
+                  <span class="mono">{'mono' in item ? item.mono : item.name.slice(0, 2)}</span>
+                )}
+              </span>
+              <span class="name">{item.name}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .toolkit { display: grid; gap: 2rem; }
+  .group .eyebrow { margin: 0 0 0.75rem; }
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+  }
+  .tool {
+    --brand: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    transition: transform 300ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+  }
+  .tool:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--brand) 60%, var(--border));
+    box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--brand) 70%, transparent);
+  }
+  .logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 10px;
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 12%, transparent);
+  }
+  .mono {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>

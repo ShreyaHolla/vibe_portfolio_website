@@ -1,37 +1,665 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
-import Newsletter from '../components/Newsletter.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Toolkit from '../components/Toolkit.astro';
+import fs from 'node:fs';
+import { profile, highlights, experience, achievements, proSkills } from '../data/profile';
+
+const published = (await getCollection('work', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const professionalWork = published.filter((e) => e.data.kind === 'Professional');
+const projects = published.filter((e) => e.data.kind !== 'Professional');
+const job = experience[0];
+// Drop a portrait at public/me.jpg and it replaces the placeholder automatically.
+const hasPhoto = fs.existsSync(new URL('../../public/me.jpg', import.meta.url));
+
+const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
 ---
 
-<Layout
-  title="Home – Shreya V Holla"
-  description="Designer & developer crafting thoughtful, minimal digital experiences."
->
-  <section class="section hero" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <span>Portfolio</span>
-        <span aria-hidden="true">•</span>
-        <span>Designer & Developer</span>
+<Layout intro>
+  <!-- HERO -->
+  <section class="hero" data-hero>
+    <div class="spot" data-spot aria-hidden="true"></div>
+    <div class="orb orb-a" data-speed="0.2" aria-hidden="true"></div>
+    <div class="orb orb-b" data-speed="-0.1" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-meta"><span class="dot"></span>{profile.role} · {profile.focus} · {profile.location}</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Hi, I'm Shreya.</span></span>
+          <span class="line"><span>I build products</span></span>
+          <span class="line line-wrap"><span><span class="serif">with</span> <span class="rotator" data-rotator data-words="SwiftUI.|on-device AI.|modular SDKs.|Claude &amp; LLMs." aria-live="off"><span class="rot-word">SwiftUI.</span></span></span></span>
+        </h1>
+        <p class="hero-sub">{profile.headline}</p>
+        <div class="actions">
+          <a class="btn btn-primary magnetic" href="#projects">See my work <span class="arrow">→</span></a>
+          <a class="btn magnetic" href="#contact">Get in touch</a>
+        </div>
       </div>
 
-      <div>
-        <p class="hero-kicker">Based in wherever-you-like</p>
-        <h1 id="hero-title" class="hero-title">Designer &amp; Developer</h1>
-        <p class="hero-subtitle">
-          I build thoughtful digital experiences that balance clear typography,
-          calm interfaces, and considered interaction.
-        </p>
+      <div class="portrait-wrap" data-portrait>
+        <div class="portrait">
+          {hasPhoto ? (
+            <img src="/me.jpg" alt={`Portrait of ${profile.name}`} width="560" height="700" fetchpriority="high" />
+          ) : (
+            <div class="portrait-placeholder">
+              <span class="ph-mono">SH</span>
+              <span class="ph-note">Photo placeholder: add public/me.jpg</span>
+            </div>
+          )}
+        </div>
+        <div class="float-card fc-1" data-depth="18"><strong>$1.2M</strong><span>SDK revenue</span></div>
+        <div class="float-card fc-2" data-depth="-14"><strong>4 yrs</strong><span>native iOS</span></div>
+        <div class="float-card fc-3" data-depth="10"><span class="fc-dot"></span>Bengaluru · Europe · Remote</div>
       </div>
+    </div>
+    <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">↓</a>
+  </section>
 
-      <div class="hero-actions">
-        <Button href="/about">About Shreya</Button>
-        <Button href="#newsletter" variant="secondary">Join the newsletter</Button>
+  <!-- 01 PROJECTS -->
+  <section id="projects" class="section block">
+    <div class="container">
+      <header class="sec-title reveal">
+        <span class="num">01 · Projects</span>
+        <h2>Things I'm<br /><span class="serif lower">building</span></h2>
+        <p>Independent work and hackathon builds. Each has a case study with the architecture and the decisions behind it.</p>
+      </header>
+      <div class="stack">
+        {projects.map((entry, i) => {
+          const d = entry.data;
+          return (
+            <a href={`/work/${entry.id}`} class="proj" style={`--tone:${d.tone ?? projectTones[i % projectTones.length]}; --i:${i}`}>
+              <div class="proj-text">
+                <div class="proj-brand">
+                  {d.logo ? (
+                    <img class="proj-logo" src={d.logo} alt={`${d.title} logo`} width="56" height="56" loading="lazy" />
+                  ) : (
+                    <span class="proj-logo mono" aria-hidden="true">{d.title.slice(0, 1)}</span>
+                  )}
+                </div>
+                <div class="proj-meta">
+                  <span class="eyebrow">{d.kind}{d.period && ` · ${d.period}`}</span>
+                  <span class:list={['status', d.status.toLowerCase().replace(' ', '-')]}>{d.status}</span>
+                </div>
+                <h3>{d.title}</h3>
+                <p class="muted">{d.summary}</p>
+                {d.outcome && <p class="proj-outcome">{d.outcome}</p>}
+                <ul class="chips">{d.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}</ul>
+                <span class="proj-link">Read case study <span class="arrow">→</span></span>
+              </div>
+              <div class="proj-art" aria-hidden="true">
+                <span class="proj-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="proj-word serif">{d.title}</span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <Newsletter id="newsletter" />
+  <!-- 02 ACHIEVEMENTS -->
+  <section id="achievements" class="section dark-panel">
+    <div class="container">
+      <header class="sec-title reveal">
+        <span class="num">02 · Achievements</span>
+        <h2>Hackathons<br /><span class="serif lower">&amp; awards</span></h2>
+      </header>
+      <div class="ach-list">
+        {achievements.map((a) => (
+          <a href={a.link || undefined} class:list={['ach', 'reveal', { 'no-link': !a.link }]}>
+            <span class="ach-year">{a.year || '—'}</span>
+            <div class="ach-body">
+              <span class="eyebrow">{a.kind} · {a.org}</span>
+              <h3>{a.title}</h3>
+              <p>{a.detail}</p>
+            </div>
+            <span class="ach-badge">{a.highlight}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PROFESSIONAL -->
+  <section id="professional" class="section block">
+    <div class="container">
+      <header class="sec-title reveal">
+        <span class="num">03 · Professional</span>
+        <h2>Professional<br /><span class="serif lower">experience</span></h2>
+      </header>
+
+      <div class="pro">
+        <aside class="role reveal">
+          <p class="eyebrow">{job.period}</p>
+          <h3>{job.title}</h3>
+          <p class="role-co">{job.company}</p>
+          <p class="muted">{job.location}</p>
+          <dl class="role-stats">
+            {highlights.slice(0, 3).map((h) => (
+              <div><dd>{h.value}</dd><dt>{h.label}</dt></div>
+            ))}
+          </dl>
+        </aside>
+        <ol class="duties">
+          {job.points.map((p, i) => (
+            <li class="reveal"><span class="idx">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>
+          ))}
+        </ol>
+      </div>
+
+      <h3 class="sub-head reveal">Skills</h3>
+      <div class="pro-skills reveal">
+        {proSkills.map((sk) => (
+          <article class="pro-skill">
+            <span class="pro-skill-tag">{sk.tag}</span>
+            <h4>{sk.name}</h4>
+            <p>{sk.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub-head reveal">Key work at Synchronoss</h3>
+      <div class="grid two reveal">
+        {professionalWork.map((entry) => <WorkCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TOOLKIT -->
+  <section id="toolkit" class="section block">
+    <div class="container">
+      <header class="sec-title reveal">
+        <span class="num">04 · Toolkit</span>
+        <h2>What I<br /><span class="serif lower">work with</span></h2>
+      </header>
+      <div class="reveal"><Toolkit /></div>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section id="contact" class="contact-wrap">
+    <div class="contact-panel">
+      <div class="orb orb-c" aria-hidden="true"></div>
+      <div class="container contact">
+        <div class="contact-copy reveal">
+          <span class="num-light">05 · Contact</span>
+          <h2>Let's build<br /><span class="serif">something great.</span></h2>
+          <p>I'm looking for my next engineering role on a product team that cares about craft, architecture and shipping, in Bengaluru, across Europe, or remote.</p>
+          <a class="big-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <ul class="socials">
+            <li><a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+            <li><a href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a></li>
+          </ul>
+        </div>
+        <form class="contact-form reveal" action={`https://formspree.io/f/${profile.formspreeId}`} method="POST">
+          <p class="form-title">Send a message</p>
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+          <input type="hidden" name="_subject" value="Portfolio contact" />
+          <button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button>
+          <p class="form-note" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
 </Layout>
 
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(calc(100svh - 4.5rem), 56rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    overflow: hidden;
+    padding-block: 3rem 4rem;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+  }
+  .orb-a {
+    width: min(70vw, 52rem);
+    aspect-ratio: 1;
+    top: -28%;
+    right: -18%;
+    background: radial-gradient(circle at 35% 35%, #fbd5ff 0%, rgba(167, 139, 250, 0.75) 35%, rgba(124, 58, 237, 0.35) 60%, transparent 72%);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: min(48vw, 34rem);
+    aspect-ratio: 1;
+    bottom: -30%;
+    left: -12%;
+    background: radial-gradient(circle at 60% 40%, rgba(250, 214, 165, 0.9), rgba(250, 214, 165, 0.3) 45%, transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-4%, 6%) scale(1.06); }
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 4rem; } }
+  .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .hero-copy .hero-meta { justify-self: start; }
+  .hero-grid > * { min-width: 0; }
+  .spot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgba(124, 58, 237, 0.14), transparent 60%);
+    transition: background 0.2s;
+  }
+  .hero-meta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--fg); }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+  .hero-title {
+    margin: 1.5rem 0 1.25rem;
+    font-size: clamp(2rem, 4.6vw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .hero-title .serif { color: var(--accent); }
+  .rotator { display: inline-block; color: var(--accent); white-space: nowrap; }
+  .rot-word { display: inline-block; transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
+  .rot-word.is-out { opacity: 0; transform: translateY(-0.35em); }
+  .rot-word.is-in { opacity: 0; transform: translateY(0.35em); transition: none; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; white-space: nowrap; }
+  .line > span { display: inline-block; animation: rise 1.1s var(--ease) backwards; }
+  .line:nth-child(2) > span { animation-delay: 0.1s; }
+  .line:nth-child(3) > span { animation-delay: 0.2s; }
+  .line-wrap { white-space: normal; }
+  html.loading .line > span, html.loading .hero-sub, html.loading .actions, html.loading .portrait-wrap { animation-play-state: paused; }
+  @keyframes rise { from { transform: translateY(105%); } }
+  .hero-sub { max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); margin: 0; animation: fade 1.2s 0.35s var(--ease) backwards; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; animation: fade 1.2s 0.5s var(--ease) backwards; }
+  @keyframes fade { from { opacity: 0; transform: translateY(16px); } }
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    margin-left: -1.5rem;
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @media (max-width: 959px) { .scroll-cue { display: none; } }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  /* Portrait */
+  .portrait-wrap {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 24rem);
+    animation: fade 1.2s 0.4s var(--ease) backwards;
+  }
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 200px 200px 28px 28px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #efe7fd, #f3efe7);
+    border: 1px solid var(--border);
+    box-shadow: 0 40px 80px -40px rgba(91, 33, 182, 0.45);
+    transition: transform 600ms var(--ease);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+  .portrait-wrap:hover .portrait img { transform: scale(1.04); }
+  .portrait-placeholder {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    border: 2px dashed rgba(124, 58, 237, 0.35);
+    border-radius: inherit;
+  }
+  .ph-mono { font-family: var(--serif); font-style: italic; font-size: 6rem; color: var(--accent); line-height: 1; }
+  .ph-note { font-size: 0.8125rem; color: var(--muted); }
+  .float-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 36px -20px rgba(28, 19, 48, 0.4);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    transition: translate 300ms var(--ease);
+  }
+  .float-card strong { font-family: var(--display); font-weight: 500; font-size: 1.35rem; color: var(--fg); line-height: 1.1; }
+  .fc-1 { top: 12%; left: -18%; }
+  .fc-2 { bottom: 18%; right: -14%; }
+  .fc-3 { bottom: -4%; left: 4%; flex-direction: row; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 500; }
+  .fc-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+  @media (max-width: 600px) {
+    .fc-1 { left: -4%; }
+    .fc-2 { right: -4%; }
+  }
+
+  /* ---------- Shared ---------- */
+  .block { padding-block: 7rem; }
+  .section + .section { border-top: 0; }
+  .lower { text-transform: none; color: var(--accent); }
+  .muted { color: var(--muted); margin: 0; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  .grid.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+
+  /* ---------- Professional ---------- */
+  .pro { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .pro { grid-template-columns: 22rem 1fr; gap: 4rem; align-items: start; } }
+  .role {
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 960px) { .role { position: sticky; top: 6rem; } }
+  .role h3 { font-size: 1.9rem; margin: 0.75rem 0 0.25rem; }
+  .role-co { font-size: 1.15rem; font-weight: 500; margin: 0; color: var(--accent); }
+  .role-stats { margin: 1.75rem 0 0; display: grid; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .role-stats dd { margin: 0; font-family: var(--display); font-size: 1.9rem; line-height: 1; }
+  .role-stats dt { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+  .pro-skills { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .pro-skill {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: transform 0.4s var(--ease), border-color 0.3s ease;
+  }
+  .pro-skill:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .pro-skill-tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .pro-skill h4 { margin: 0.5rem 0 0.4rem; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.01em; }
+  .pro-skill p { margin: 0; color: var(--muted); line-height: 1.55; }
+  .duties { list-style: none; margin: 0; padding: 0; }
+  .duties li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .duties li:last-child { border-bottom: 1px solid var(--border); }
+  .idx { font-family: var(--display); color: var(--accent); font-size: 1.1rem; }
+  .duties p { margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; }
+  .sub-head { font-size: 1.5rem; margin: 5rem 0 1.5rem; }
+
+  /* ---------- Achievements (dark panel) ---------- */
+  .dark-panel {
+    background: var(--ink);
+    color: #f4f0ff;
+    border-radius: 40px;
+    margin-inline: clamp(0.5rem, 1.5vw, 1.25rem);
+    padding-block: 7rem;
+  }
+  .dark-panel .sec-title h2 { color: #fff; }
+  .dark-panel .lower { color: #c4b5fd; }
+  .dark-panel .num { color: #c4b5fd; }
+  .ach-list { display: grid; }
+  .ach {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    transition: padding 400ms var(--ease), background 400ms var(--ease);
+  }
+  .ach:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .ach.no-link { cursor: default; }
+  .ach:hover { padding-inline: 1.25rem; background: rgba(124, 58, 237, 0.18); border-radius: 16px; }
+  .ach-year { font-family: var(--display); font-size: 2rem; color: #c4b5fd; line-height: 1; }
+  .ach .eyebrow { color: rgba(244, 240, 255, 0.6); }
+  .ach h3 { margin: 0.4rem 0 0.5rem; font-size: clamp(1.4rem, 2.6vw, 2rem); color: #fff; }
+  .ach p { margin: 0; color: rgba(244, 240, 255, 0.72); max-width: 42rem; }
+  .ach-badge {
+    white-space: nowrap;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  @media (max-width: 700px) {
+    .ach { grid-template-columns: 1fr; gap: 0.75rem; }
+    .ach-badge { justify-self: start; }
+  }
+
+  /* ---------- Projects (sticky stacking cards) ---------- */
+  .stack { display: grid; gap: 1.5rem; }
+  .proj {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 1.25rem);
+    display: grid;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 -10px 40px -20px rgba(28, 19, 48, 0.25);
+    transition: transform 400ms var(--ease);
+  }
+  @media (min-width: 860px) { .proj { grid-template-columns: 1.15fr 0.85fr; min-height: 26rem; } }
+  .proj:hover { transform: translateY(-4px); }
+  .proj-text { padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1rem; }
+  .proj-brand { display: flex; }
+  .proj-logo {
+    width: 3.5rem; height: 3.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px -12px rgba(28, 19, 48, 0.45);
+  }
+  .proj-logo.mono {
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, #000));
+    color: #fff;
+    font-family: var(--serif); font-style: italic; font-size: 2rem;
+  }
+  .proj-art-logo {
+    position: absolute;
+    right: 1.75rem; top: 1.75rem;
+    width: 5.5rem; height: 5.5rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+    transition: transform 700ms var(--ease);
+  }
+  .proj:hover .proj-art-logo { transform: rotate(-6deg) scale(1.06); }
+  .proj-meta { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+  .proj h3 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.75rem); text-transform: uppercase; }
+  .proj-outcome { margin: 0; font-weight: 500; }
+  .proj-link { margin-top: auto; font-weight: 500; color: var(--accent); }
+  .proj-link .arrow { display: inline-block; transition: transform 300ms var(--ease); }
+  .proj:hover .proj-link .arrow { transform: translateX(4px); }
+  .proj-art {
+    position: relative;
+    min-height: 12rem;
+    background:
+      radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
+      linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, #000));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.75rem;
+    overflow: hidden;
+  }
+  .proj-num { font-family: var(--display); font-size: 1rem; opacity: 0.8; }
+  .proj-word {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    opacity: 0.95;
+    transition: transform 700ms var(--ease);
+  }
+  .proj:hover .proj-word { transform: translateX(-0.5rem) scale(1.03); }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap { padding: 2rem clamp(0.5rem, 1.5vw, 1.25rem) 0; }
+  .contact-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px;
+    background: linear-gradient(140deg, var(--accent) 0%, var(--accent-deep) 70%);
+    color: #fff;
+    padding-block: 6rem;
+  }
+  .orb-c {
+    width: 40rem; aspect-ratio: 1;
+    right: -12rem; top: -16rem;
+    background: radial-gradient(circle, rgba(251, 213, 255, 0.55), transparent 65%);
+  }
+  .contact { position: relative; display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; } }
+  .num-light { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+  .contact h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 5rem); text-transform: uppercase; margin: 1rem 0 1.25rem; line-height: 0.95; }
+  .contact h2 .serif { text-transform: none; color: #fbd5ff; }
+  .contact-copy > p { max-width: 32rem; opacity: 0.88; font-size: 1.1rem; margin: 0 0 2rem; }
+  .big-mail {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    padding-bottom: 0.2rem;
+    transition: border-color 300ms var(--ease);
+  }
+  .big-mail:hover { border-color: #fff; }
+  .socials { display: flex; gap: 1.5rem; list-style: none; padding: 0; margin: 1.75rem 0 0; font-weight: 500; }
+  .socials a { opacity: 0.85; }
+  .socials a:hover { opacity: 1; }
+  .contact-form {
+    display: grid; gap: 1rem;
+    padding: 2rem;
+    border-radius: 28px;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.5);
+  }
+  .form-title { font-family: var(--display); font-size: 1.4rem; margin: 0 0 0.25rem; }
+  .contact-form label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 500; }
+  .contact-form input, .contact-form textarea {
+    font: inherit; font-size: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg);
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .contact-form button { justify-self: start; cursor: pointer; margin-top: 0.25rem; }
+  .contact-form button[disabled] { opacity: 0.6; cursor: progress; }
+  .form-note { margin: 0; font-size: 0.875rem; line-height: 1.5; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background: rgba(124, 58, 237, 0.08); }
+  .form-note[data-tone='ok'] { background: rgba(22, 163, 74, 0.1); }
+  .form-note[data-tone='warn'] { background: rgba(217, 119, 6, 0.12); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .scroll-cue, .line > span, .hero-sub, .actions, .portrait-wrap { animation: none !important; }
+    .rot-word { transition: none; }
+    .proj { position: relative; top: 0; }
+  }
+</style>
+
+<script>
+  import { enqueue, send } from '../scripts/contact-queue';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Contact form: send in the background; if there's no connection, keep the
+  // message on this device and send it automatically once back online.
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  if (form) {
+    const note = form.querySelector<HTMLElement>('.form-note')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const say = (text: string, tone: 'ok' | 'warn' | 'info') => { note.textContent = text; note.dataset.tone = tone; note.hidden = false; };
+    const hint = () => { if (!navigator.onLine) say("You're offline. You can still write your message; it will be saved and sent when you're back online.", 'info'); else if (note.dataset.tone === 'info') note.hidden = true; };
+    addEventListener('online', hint);
+    addEventListener('offline', hint);
+    hint();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields: Record<string, string> = {};
+      new FormData(form).forEach((v, k) => { fields[k] = String(v); });
+      const message = { action: form.action, fields };
+
+      if (!navigator.onLine) {
+        enqueue(message);
+        form.reset();
+        say("You're offline, so your message is saved on this device. It will send automatically when you're back online.", 'warn');
+        return;
+      }
+      button.disabled = true;
+      const result = await send(message);
+      button.disabled = false;
+      if (result === 'sent') {
+        form.reset();
+        say("Thanks, your message has been sent. I'll get back to you soon.", 'ok');
+      } else if (result === 'network') {
+        enqueue(message);
+        form.reset();
+        say("The connection dropped, so your message is saved on this device. It will send automatically when you're back online.", 'warn');
+      } else {
+        say('Something went wrong sending your message. Please try again, or email me directly.', 'warn');
+      }
+    });
+  }
+
+  // Rotating word in the headline.
+  const rot = document.querySelector('[data-rotator]');
+  if (rot && !reduce) {
+    const el = rot.querySelector<HTMLElement>('.rot-word');
+    const words = (rot.getAttribute('data-words') || '').split('|');
+    let i = 0;
+    setInterval(() => {
+      if (!el) return;
+      i = (i + 1) % words.length;
+      el.classList.add('is-out');
+      setTimeout(() => {
+        el.textContent = words[i];
+        el.classList.remove('is-out');
+        el.classList.add('is-in');
+        void el.offsetWidth;
+        el.classList.remove('is-in');
+      }, 220);
+    }, 1500);
+  }
+
+  // Spotlight + floating cards follow the pointer (mouse only).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-depth]')];
+  if (hero && !reduce) {
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      hero.style.setProperty('--mx', `${x * 100}%`);
+      hero.style.setProperty('--my', `${y * 100}%`);
+      for (const c of cards) {
+        const d = Number(c.dataset.depth);
+        c.style.translate = `${((x - 0.5) * d).toFixed(1)}px ${((y - 0.5) * d).toFixed(1)}px`;
+      }
+    });
+  }
+
+  // Magnetic buttons.
+  if (!reduce) {
+    document.querySelectorAll<HTMLElement>('.magnetic').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1)}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
+    });
+  }
+</script>

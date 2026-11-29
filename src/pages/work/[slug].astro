@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', (e) => !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const meta = [
+  ['Role', d.role],
+  ['Period', d.period],
+  ['Platform', d.platform],
+].filter(([, v]) => v);
+---
+
+<Layout title={`${d.title} – Shreya V Holla`} description={d.summary}>
+  <article class="section">
+    <div class="container">
+      <a href="/work" class="back">← All work</a>
+      <div class="head">
+        <div class="tags">
+          <span class="eyebrow">{d.kind}</span>
+          <span class:list={['status', d.status.toLowerCase().replace(' ', '-')]}>{d.status}</span>
+        </div>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+      </div>
+
+      <dl class="meta">
+        {meta.map(([k, v]) => (
+          <div><dt class="eyebrow">{k}</dt><dd>{v}</dd></div>
+        ))}
+        {d.stack.length > 0 && (
+          <div class="wide">
+            <dt class="eyebrow">Stack</dt>
+            <dd><ul class="chips">{d.stack.map((s) => <li class="chip">{s}</li>)}</ul></dd>
+          </div>
+        )}
+      </dl>
+
+      {d.outcome && <p class="outcome"><span class="eyebrow">Outcome</span>{d.outcome}</p>}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {d.links.length > 0 && (
+        <div class="links">
+          {d.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+        </div>
+      )}
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .back { color: var(--muted); font-size: 0.9375rem; }
+  .back:hover { color: var(--fg); }
+  .head { margin: 2rem 0 2.5rem; }
+  .tags { display: flex; gap: 0.75rem; align-items: center; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); margin: 0.75rem 0 1rem; }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--border);
+    margin: 0 0 2rem;
+  }
+  .meta dd { margin: 0.3rem 0 0; }
+  .meta .wide { grid-column: 1 / -1; }
+  .outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 44rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    font-weight: 500;
+    margin: 0 0 1rem;
+  }
+  .links { display: flex; gap: 0.75rem; margin-top: 2.5rem; }
+</style>

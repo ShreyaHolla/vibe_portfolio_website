@@ -1,186 +1,95 @@
 ---
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
-];
+import { profile } from '../data/profile';
 
-const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#achievements', label: 'Achievements' },
+  { href: '/#professional', label: 'Professional' },
+  { href: '/#toolkit', label: 'Toolkit' },
+];
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="header-logo">
-      <span class="header-logo-mark"></span>
-      <span class="header-logo-text">Shreya V Holla</span>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label={`${profile.name}, home`}>
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Shreya V Holla</span>
     </a>
-
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      data-nav-toggle
-    >
-      <span class="nav-toggle-line"></span>
-      <span class="nav-toggle-line"></span>
-    </button>
-
-    <nav class="site-nav" aria-label="Primary" data-nav>
-      <ul class="nav-list">
-        {navLinks.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class={`nav-link ${currentPath === item.href ? 'nav-link--active' : ''}`}
-              aria-current={currentPath === item.href ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        {navLinks.map((l) => (
+          <li><a href={l.href} class="pill">{l.label}</a></li>
         ))}
       </ul>
     </nav>
+    <a href="/#contact" class="pill pill-cta">Contact</a>
   </div>
 </header>
-
-<script>
-  // Simple mobile nav toggle
-  if (typeof window !== 'undefined') {
-    const header = document.querySelector('.site-header');
-    const toggle = header?.querySelector('[data-nav-toggle]');
-    const nav = header?.querySelector('[data-nav]');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('site-nav--open');
-        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-    }
-  }
-</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 20;
-    backdrop-filter: blur(12px);
-    background-color: rgba(250, 249, 246, 0.9);
-    border-bottom: 1px solid var(--color-border);
+    padding: 0.9rem 1.25rem;
+    transition: background 300ms var(--ease), box-shadow 300ms var(--ease);
   }
-
+  .site-header.scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--border);
+  }
   .header-inner {
+    max-width: var(--maxw);
+    margin-inline: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 0.9rem;
+    gap: 1rem;
   }
-
-  .header-logo {
+  .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    transition: border-color 150ms ease, transform 150ms ease;
-  }
-
-  .header-logo:hover {
-    border-color: var(--color-border);
-    transform: translateY(-1px);
-  }
-
-  .header-logo-mark {
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 999px;
-    background: radial-gradient(circle at 30% 0%, #fbd5ff, #7c3aed);
-  }
-
-  .header-logo-text {
-    font-size: 0.9rem;
-    letter-spacing: 0.14em;
+    gap: 0.6rem;
+    margin-right: auto;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-
-  .site-nav {
-    display: none;
+  .logo-mark {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 0%, #fbd5ff, var(--accent));
   }
-
-  .nav-list {
+  .nav {
     display: flex;
-    align-items: center;
-    gap: 1.4rem;
+    gap: 0.35rem;
     list-style: none;
-    padding: 0;
     margin: 0;
-  }
-
-  .nav-link {
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
-    padding-block: 0.25rem;
-    border-bottom: 1px solid transparent;
-    transition: color 150ms ease, border-color 150ms ease, transform 150ms ease;
-  }
-
-  .nav-link:hover {
-    color: var(--color-text);
-    border-color: var(--color-border);
-    transform: translateY(-1px);
-  }
-
-  .nav-link--active {
-    color: var(--color-text);
-    border-color: var(--color-accent);
-  }
-
-  .nav-toggle {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.4rem 0.5rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
-    background-color: rgba(250, 249, 246, 0.9);
-    cursor: pointer;
-  }
-
-  .nav-toggle-line {
-    width: 1.1rem;
-    height: 1.5px;
+    padding: 0.3rem;
     border-radius: 999px;
-    background-color: var(--color-text);
+    background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+    border: 1px solid var(--border);
   }
-
-  @media (min-width: 768px) {
-    .nav-toggle {
-      display: none;
-    }
-
-    .site-nav {
-      display: block;
-    }
+  .pill {
+    display: inline-block;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--fg);
+    transition: background 200ms var(--ease), color 200ms var(--ease);
   }
-
-  /* Mobile menu state */
-
-  .site-nav--open {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    display: block;
-    background-color: rgba(250, 249, 246, 0.98);
-    border-bottom: 1px solid var(--color-border);
+  .nav .pill:hover { background: var(--fg); color: var(--bg); }
+  .pill-cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.6rem 1.15rem;
   }
-
-  .site-nav--open .nav-list {
-    padding: 0.75rem 1.5rem 1rem;
-    flex-direction: column;
-    align-items: flex-start;
+  .pill-cta:hover { background: var(--accent-deep); }
+  @media (max-width: 860px) {
+    nav { display: none; }
   }
 </style>
-

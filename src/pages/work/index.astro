@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+
+const all = (await getCollection('work', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const shipped = all.filter((e) => e.data.kind === 'Professional');
+const own = all.filter((e) => e.data.kind !== 'Professional');
+---
+
+<Layout title="Work – Shreya V Holla" description="Case studies in iOS architecture, SDK design and system design.">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Work</p>
+      <h1 class="page-title">Case studies</h1>
+      <p class="lede">How I structure apps and SDKs: the context, the architecture, the trade-offs and the results.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Professional</h2></div>
+      <div class="grid">{shipped.map((e) => <WorkCard entry={e} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Independent & hackathon</h2></div>
+      <div class="grid">{own.map((e) => <WorkCard entry={e} />)}</div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-title { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1rem; }
+</style>
