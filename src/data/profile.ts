@@ -89,6 +89,7 @@ export const toolkit = [
       { name: 'XCTest & TDD', mono: 'XT' },
       { name: 'UI Testing', mono: 'UT' },
       { name: 'Instruments & Profiling', icon: 'siXcode' },
+      { name: 'SwiftLint', mono: 'SL' },
       { name: 'Charles Proxy', icon: 'siCharles' },
     ],
   },
@@ -177,3 +178,17 @@ export const education = {
   school: 'Sai Vidya Institute of Technology',
   period: '2018 – 2022',
 };
+
+// Skills called out in the Professional section.
+export const proSkills = [
+  {
+    name: 'SwiftLint',
+    tag: 'Code quality',
+    text: 'Keeping Swift code consistent and reviewable with SwiftLint rules for style and common mistakes.',
+  },
+  {
+    name: 'iOS app profiling',
+    tag: 'Performance',
+    text: 'Profiling iOS apps with Xcode Instruments to find CPU hotspots, memory growth and leaks.',
+  },
+];

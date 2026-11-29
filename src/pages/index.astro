@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Toolkit from '../components/Toolkit.astro';
 import fs from 'node:fs';
-import { profile, highlights, experience, achievements } from '../data/profile';
+import { profile, highlights, experience, achievements, proSkills } from '../data/profile';
 
 const published = (await getCollection('work', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const professionalWork = published.filter((e) => e.data.kind === 'Professional');
@@ -146,6 +146,17 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
             <li class="reveal"><span class="idx">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>
           ))}
         </ol>
+      </div>
+
+      <h3 class="sub-head reveal">Skills</h3>
+      <div class="pro-skills reveal">
+        {proSkills.map((sk) => (
+          <article class="pro-skill">
+            <span class="pro-skill-tag">{sk.tag}</span>
+            <h4>{sk.name}</h4>
+            <p>{sk.text}</p>
+          </article>
+        ))}
       </div>
 
       <h3 class="sub-head reveal">Key work at Synchronoss</h3>
@@ -359,6 +370,18 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   .role-stats { margin: 1.75rem 0 0; display: grid; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
   .role-stats dd { margin: 0; font-family: var(--display); font-size: 1.9rem; line-height: 1; }
   .role-stats dt { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+  .pro-skills { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .pro-skill {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: transform 0.4s var(--ease), border-color 0.3s ease;
+  }
+  .pro-skill:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .pro-skill-tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .pro-skill h4 { margin: 0.5rem 0 0.4rem; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.01em; }
+  .pro-skill p { margin: 0; color: var(--muted); line-height: 1.55; }
   .duties { list-style: none; margin: 0; padding: 0; }
   .duties li {
     display: grid;
