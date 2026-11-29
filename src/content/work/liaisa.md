@@ -12,6 +12,8 @@ links:
   - { label: Live app, href: https://liaisa.co.in }
   - { label: Try the demo enquiry, href: https://liaisa.co.in/b/mehfil-kitchen/enquire }
   - { label: GitHub, href: https://github.com/ShreyaHolla/liaisa }
+logo: /logos/liaisa.svg
+tone: "#3B2352"
 order: 1
 featured: true
 ---

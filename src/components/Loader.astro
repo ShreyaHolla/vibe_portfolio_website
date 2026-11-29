@@ -1,0 +1,120 @@
+---
+// Intro screen shown once per browser session on the home page.
+// Hidden when JS is off, on repeat visits, and for reduced-motion users.
+---
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="mark">
+      <span class="c c1"></span>
+      <span class="c c2"></span>
+    </div>
+    <p class="loader-name"><span>Shreya V Holla</span></p>
+    <p class="loader-role"><span>iOS Engineer</span></p>
+  </div>
+  <div class="loader-count"><span data-count>0</span>%</div>
+  <div class="loader-bar"><span data-bar></span></div>
+</div>
+
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+    if (reduce || seen) return;
+    d.classList.add('loading');
+    try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  })();
+</script>
+
+<script>
+  const root = document.documentElement;
+  if (root.classList.contains('loading')) {
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    const bar = document.querySelector<HTMLElement>('[data-bar]');
+    const duration = 1500;
+    const start = performance.now();
+    const finish = () => {
+      root.classList.add('loaded');
+      root.classList.remove('loading');
+      setTimeout(() => root.classList.remove('loaded'), 1200);
+    };
+    const step = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      if (count) count.textContent = String(Math.round(eased * 100));
+      if (bar) bar.style.transform = `scaleX(${eased})`;
+      if (p < 1) requestAnimationFrame(step);
+      else setTimeout(finish, 250);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => root.classList.contains('loading') && finish(), 4000); // fail-safe
+  }
+</script>
+
+<style is:global>
+  .loader { display: none; }
+  html.loading, html.loading body { overflow: hidden; }
+  html.loading .loader,
+  html.loaded .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+  }
+  html.loaded .loader {
+    transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 12% 12%;
+    transition: transform 1s var(--ease), border-radius 1s var(--ease);
+  }
+  .loader-inner { display: grid; justify-items: center; gap: 0.25rem; }
+  .mark { position: relative; width: 4.5rem; height: 3rem; margin-bottom: 1.25rem; }
+  .c {
+    position: absolute;
+    top: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    animation: orbit 1.5s var(--ease) infinite alternate;
+  }
+  .c1 { left: 0; background: #fbd5ff; }
+  .c2 { right: 0; background: rgba(250, 249, 246, 0.85); animation-direction: alternate-reverse; }
+  @keyframes orbit {
+    from { transform: translateX(0); }
+    to { transform: translateX(0.75rem); }
+  }
+  .loader-name, .loader-role { margin: 0; overflow: hidden; }
+  .loader-name span, .loader-role span { display: inline-block; animation: loader-rise 900ms var(--ease) backwards; }
+  .loader-name { font-family: var(--display); font-size: clamp(1.75rem, 4vw, 2.75rem); text-transform: uppercase; letter-spacing: -0.01em; }
+  .loader-role { font-family: var(--serif); font-style: italic; font-size: 1.4rem; opacity: 0.85; }
+  .loader-role span { animation-delay: 150ms; }
+  @keyframes loader-rise { from { transform: translateY(110%); } }
+  .loader-count {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3rem);
+    bottom: clamp(1.5rem, 4vw, 2.5rem);
+    font-family: var(--display);
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1;
+    opacity: 0.9;
+  }
+  .loader-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .loader-bar span {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+</style>

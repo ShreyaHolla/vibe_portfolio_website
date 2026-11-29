@@ -106,15 +106,6 @@ export const experience = [
 export const achievements = [
   {
     kind: 'Hackathon',
-    title: 'Innovation Jam 2024 Champion',
-    org: 'Synchronoss Technologies',
-    year: '2024',
-    detail: 'Led my team to 1st place with TravelVault, a personal cloud that integrates with travel apps to securely store travel documents, itineraries and memories.',
-    highlight: '1st place',
-    link: '/work/travelvault',
-  },
-  {
-    kind: 'Hackathon',
     title: 'GoDaddy Inclusive Innovation Hackathon',
     org: 'GoDaddy',
     year: '2026',
@@ -123,10 +114,29 @@ export const achievements = [
     link: '/work/liaisa',
   },
   {
+    kind: 'Hackathon',
+    title: 'Synchronoss Hackathon Jam Finalist',
+    org: 'Synchronoss Technologies',
+    // Updated resume lists this as "Hackathon Jam 2025". TODO (Shreya): confirm the year.
+    year: '2025',
+    detail: 'Led a team to build DocSense, an AI document-intelligence feature for SyncDrive iOS (OCR, summarization, smart search and Ask AI), finishing as a finalist among 37 teams.',
+    highlight: 'Finalist · 37 teams',
+    link: '',
+  },
+  {
+    kind: 'Hackathon',
+    title: 'Innovation Jam 2024 Champion',
+    org: 'Synchronoss Technologies',
+    year: '2024',
+    detail: 'Led my team to 1st place with TravelVault, a personal cloud that integrates with travel apps to securely store travel documents, itineraries and memories.',
+    highlight: '1st place',
+    link: '/work/travelvault',
+  },
+  {
     kind: 'Award',
     title: 'SyncXcellence Award',
     org: 'Synchronoss Technologies',
-    year: '',
+    year: '2023',
     detail: 'For decoupling the Private Folder SDK and delivering custom provisioning and authentication that generated $1.2M in incremental professional services revenue.',
     highlight: '$1.2M impact',
     link: '/work/locked-folder-sdk',

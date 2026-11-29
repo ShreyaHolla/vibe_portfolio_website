@@ -8,6 +8,7 @@ role: Team lead
 platform: iOS
 stack: [Swift, SwiftUI]
 outcome: Innovation Jam 2024 Champion.
+tone: "#2d5a4a"
 order: 2
 featured: true
 ---

@@ -18,6 +18,8 @@ const work = defineCollection({
     links: z
       .array(z.object({ label: z.string(), href: z.string() }))
       .default([]),
+    logo: z.string().optional(),   // path under /public, e.g. /logos/liaisa.svg
+    tone: z.string().optional(),   // brand colour for the project card
     order: z.number().default(100),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
