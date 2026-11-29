@@ -2,84 +2,45 @@
 // Intro screen shown once per browser session on the home page.
 // Hidden when JS is off, on repeat visits, and for reduced-motion users.
 //
-// Concept, "build and launch":
-//   1. Frosted UI pieces (app icons, cards, a status bar) drift on the
-//      beige page, like components before they are composed.
-//   2. They snap into a glass phone, forming a home screen with Shreya's
-//      name on it, while a build line counts up.
-//   3. The phone opens like an app launch: it scales up to fill the
-//      screen and clears, leaving the real home page.
+// Editorial preloader:
+//   - the name rises in letter by letter, with the role underneath
+//   - a large counter runs 0 to 100 in the corner, with a thin progress rule
+//   - on exit, the text lifts away and the screen splits into vertical
+//     panels that slide up in sequence (beige first, then a violet layer
+//     trailing behind), uncovering the home page.
 
-let seed = 11;
-const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-const r = (a: number, b: number) => +(a + rand() * (b - a)).toFixed(1);
-
-// Phone screen is 300 x 620. Positions are inside it.
-type Piece = { cls: string; x: number; y: number; w: number; h: number; label?: string };
-const pieces: Piece[] = [];
-pieces.push({ cls: 'p-status', x: 22, y: 16, w: 256, h: 22 });
-pieces.push({ cls: 'p-hero', x: 20, y: 58, w: 260, h: 132 });
-const icons = [
-  ['{ }', 'lav'], ['AI', 'vio'], ['UI', 'peach'], ['SDK', 'lav'],
-  ['</>', 'peach'], ['CI', 'vio'], ['⌘', 'lav'], ['✦', 'peach'],
-];
-icons.forEach(([label, tone], i) => {
-  const col = i % 4;
-  const row = Math.floor(i / 4);
-  pieces.push({ cls: `p-icon t-${tone}`, x: +(20 + col * 69.3).toFixed(1), y: 214 + row * 78, w: 52, h: 52, label });
-});
-pieces.push({ cls: 'p-row', x: 20, y: 382, w: 260, h: 58 });
-pieces.push({ cls: 'p-row alt', x: 20, y: 450, w: 260, h: 58 });
-pieces.push({ cls: 'p-dock', x: 20, y: 528, w: 260, h: 60 });
-pieces.push({ cls: 'p-bar', x: 110, y: 600, w: 80, h: 5 });
-
-const placed = pieces.map((p, i) => {
-  const sx = r(-42, 42);
-  const sy = r(-36, 36);
-  const sz = r(-300, 120);
-  const rx = r(-50, 50);
-  const ry = r(-50, 50);
-  const rz = r(-35, 35);
-  const sc = r(0.8, 1.1);
-  const pose = (dx: number, dy: number, spin: number) =>
-    `translate3d(calc(${(sx + dx).toFixed(1)}vw - ${p.x}px + 150px), calc(${(sy + dy).toFixed(1)}vh - ${p.y}px + 310px), ${sz}px) rotateX(${(rx + spin).toFixed(0)}deg) rotateY(${(ry - spin).toFixed(0)}deg) rotateZ(${(rz + spin).toFixed(0)}deg) scale(${sc})`;
-  return {
-    ...p,
-    from: pose(0, 5, 0),
-    drift: pose(r(-3, 3), r(-3, 1), r(-20, 20)),
-    delay: Math.round(i * 45 + r(0, 80)),
-  };
-});
+const name = 'Shreya V Holla';
+const letters = [...name];
+const COLS = 5;
 ---
 
 <div class="loader" aria-hidden="true">
-  <div class="l-orb o1"></div>
-  <div class="l-orb o2"></div>
-  <div class="l-orb o3"></div>
+  <div class="curtain curtain-accent">
+    {Array.from({ length: COLS }, (_, i) => <span style={`--i:${i}`}></span>)}
+  </div>
+  <div class="curtain curtain-main">
+    {Array.from({ length: COLS }, (_, i) => <span style={`--i:${i}`}></span>)}
+  </div>
 
-  <div class="stage">
-    <div class="device" data-device>
-      <div class="device-glass"></div>
-      {placed.map((p) => (
-        <div
-          class={`piece ${p.cls}`}
-          style={`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--from:${p.from};--drift:${p.drift};--ad:${p.delay}ms`}
-        >
-          {p.cls === 'p-status' && (<><span class="time">9:41</span><span class="pills"><i></i><i></i><i></i></span></>)}
-          {p.cls === 'p-hero' && (
-            <>
-              <span class="hero-kicker">Hello, I'm</span>
-              <span class="hero-name">Shreya V Holla</span>
-              <span class="hero-role">Software Engineer · iOS &amp; AI</span>
-            </>
-          )}
-          {p.label && <span class="icon-label">{p.label}</span>}
-          {p.cls.startsWith('p-row') && (<><i class="dot"></i><span class="lines"><i></i><i></i></span></>)}
-          {p.cls === 'p-dock' && (<><i></i><i></i><i></i><i></i></>)}
-        </div>
-      ))}
+  <div class="loader-content">
+    <div class="l-top">
+      <p class="l-name">
+        {letters.map((ch, i) => (
+          <span class="ch" style={`--d:${i * 40}ms`}>{ch === ' ' ? ' ' : ch}</span>
+        ))}
+      </p>
+      <p class="l-role"><span>Software Engineer <em>·</em> iOS &amp; AI</span></p>
     </div>
-    <p class="build"><span class="build-cmd">swift build</span> portfolio · <span data-count>0</span>%</p>
+
+    <div class="l-bottom">
+      <p class="l-meta">
+        <span>Bengaluru, India</span>
+        <span>Portfolio © 2026</span>
+      </p>
+      <p class="l-count"><span data-count>0</span><sup>%</sup></p>
+    </div>
+
+    <div class="l-rule"><span data-bar></span></div>
   </div>
 </div>
 
@@ -98,41 +59,54 @@ const placed = pieces.map((p, i) => {
 <script>
   const root = document.documentElement;
   const loader = document.querySelector<HTMLElement>('.loader');
-  const device = document.querySelector<HTMLElement>('[data-device]');
 
-  if (root.classList.contains('loading') && loader && device) {
-    const FLOAT = 1100;
-    const ASSEMBLE = 1400;
-    const LAUNCH = 900;
-
-    // How much the phone must grow to cover the viewport when it "opens".
-    const fill = Math.max(window.innerWidth / 300, window.innerHeight / 620) * 1.25;
-    loader.style.setProperty('--fill', fill.toFixed(2));
-
+  if (root.classList.contains('loading') && loader) {
+    const COUNT = 2000;
+    const EXIT = 1300;
     const count = document.querySelector<HTMLElement>('[data-count]');
+    const bar = document.querySelector<HTMLElement>('[data-bar]');
+
+    // Counter with a couple of short pauses, so it reads like real loading
+    // rather than a smooth tween.
+    const curve = (p: number) => {
+      const stops = [[0, 0], [0.25, 0.18], [0.4, 0.42], [0.55, 0.47], [0.75, 0.82], [0.88, 0.9], [1, 1]];
+      for (let i = 1; i < stops.length; i++) {
+        const [x0, y0] = stops[i - 1];
+        const [x1, y1] = stops[i];
+        if (p <= x1) {
+          const t = (p - x0) / (x1 - x0);
+          const e = t * t * (3 - 2 * t);
+          return y0 + (y1 - y0) * e;
+        }
+      }
+      return 1;
+    };
+
     const start = performance.now();
-    const total = FLOAT + ASSEMBLE;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / total);
-      if (count) count.textContent = String(Math.round((1 - Math.pow(1 - p, 2)) * 100));
+      const p = Math.min(1, (t - start) / COUNT);
+      const v = curve(p);
+      if (count) count.textContent = String(Math.round(v * 100)).padStart(2, '0');
+      if (bar) bar.style.transform = `scaleX(${v})`;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
 
     let done = false;
-    const launch = () => {
+    const exit = () => {
       if (done) return;
       done = true;
-      loader.classList.add('launch');
-      root.classList.add('loaded');
-      root.classList.remove('loading');
-      setTimeout(() => root.classList.remove('loaded'), LAUNCH + 500);
+      loader.classList.add('exit');
+      // Start the page's own entrance as the panels begin to lift.
+      setTimeout(() => {
+        root.classList.add('loaded');
+        root.classList.remove('loading');
+      }, 350);
+      setTimeout(() => root.classList.remove('loaded'), EXIT + 400);
     };
 
-    requestAnimationFrame(() => requestAnimationFrame(() => loader.classList.add('live')));
-    setTimeout(() => loader.classList.add('assemble'), FLOAT);
-    setTimeout(launch, FLOAT + ASSEMBLE);
-    setTimeout(launch, 6000); // fail-safe
+    setTimeout(exit, COUNT + 250);
+    setTimeout(exit, 5000); // fail-safe
   }
 </script>
 
@@ -144,122 +118,85 @@ const placed = pieces.map((p, i) => {
     position: fixed;
     inset: 0;
     z-index: 100;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    background-color: var(--bg);
+    display: block;
     color: var(--fg);
-    transition: background-color 0.7s ease 0.15s;
   }
   html.loaded .loader { pointer-events: none; }
 
-  .l-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(50px);
-    transition: opacity 0.6s ease;
+  /* Curtains: vertical panels that slide up one after another. */
+  .curtain { position: absolute; inset: 0; display: flex; }
+  .curtain span {
+    flex: 1;
+    height: 100%;
+    margin-right: -1px; /* no hairline gaps between panels */
+    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
   }
-  .o1 { width: 42vmax; height: 42vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, rgba(167, 139, 250, 0.55), transparent 70%); }
-  .o2 { width: 36vmax; height: 36vmax; right: -10vmax; bottom: -12vmax; background: radial-gradient(circle, rgba(245, 185, 151, 0.55), transparent 70%); }
-  .o3 { width: 26vmax; height: 26vmax; left: 55%; top: 8%; background: radial-gradient(circle, rgba(221, 214, 254, 0.7), transparent 70%); }
-
-  .stage { position: relative; display: grid; justify-items: center; gap: 1.25rem; perspective: 1200px; }
-
-  /* The phone. Its glass body only appears once the pieces arrive. */
-  .device {
-    position: relative;
-    width: 300px;
-    height: 620px;
-    transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(0.7, 0, 0.84, 0), opacity 0.45s ease 0.45s;
+  .curtain-main span { background: var(--bg); transition-delay: calc(var(--i) * 70ms + 0.25s); }
+  .curtain-accent span {
+    background: linear-gradient(180deg, var(--accent), #5b21b6);
+    transition-delay: calc(var(--i) * 70ms + 0.42s);
   }
-  .device-glass {
+  .loader.exit .curtain span { transform: translateY(-101%); }
+
+  .loader-content {
     position: absolute;
     inset: 0;
-    border-radius: 46px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(237, 233, 254, 0.5) 50%, rgba(253, 227, 207, 0.5));
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 0 7px rgba(124, 58, 237, 0.08), 0 40px 80px -30px rgba(76, 29, 149, 0.35), inset 0 1px 0 #fff;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 0.6s ease, transform 0.8s var(--ease);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
   }
-  .loader.assemble .device-glass { opacity: 1; transform: none; transition-delay: 0.25s; }
+  .loader.exit .loader-content { transform: translateY(-6vh); opacity: 0; }
 
-  /* Pieces: frosted UI components. */
-  .piece {
-    position: absolute;
-    border-radius: 18px;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6));
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 16px 30px -14px rgba(76, 29, 149, 0.3);
-    transform: var(--from);
-    opacity: 0;
-  }
-  .loader.live .piece {
-    transform: var(--drift);
-    opacity: 1;
-    transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.3, 1), opacity 0.5s ease;
-  }
-  .loader.live.assemble .piece {
-    transform: none;
-    transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1) var(--ad);
-  }
-
-  .p-status { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: transparent; border-color: transparent; box-shadow: none; }
-  .p-status .time { font-family: var(--display); font-size: 13px; font-weight: 600; }
-  .pills { display: flex; gap: 4px; }
-  .pills i { width: 16px; height: 8px; border-radius: 4px; background: var(--fg); opacity: 0.75; }
-  .pills i:first-child { width: 10px; }
-
-  .p-hero { padding: 16px 18px; display: grid; align-content: center; gap: 2px; border-radius: 24px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(237, 233, 254, 0.85)); }
-  .hero-kicker { font-size: 12px; color: var(--muted); }
-  .hero-name { font-family: var(--display); font-size: 25px; line-height: 1.1; letter-spacing: -0.02em; }
-  .hero-role { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--accent); }
-
-  .p-icon { display: grid; place-items: center; border-radius: 14px; }
-  .icon-label { font-family: var(--mono); font-size: 13px; font-weight: 600; }
-  .t-lav { background: linear-gradient(150deg, #f5f3ff, #c4b5fd); color: #4c1d95; }
-  .t-vio { background: linear-gradient(150deg, #a78bfa, #7c3aed); color: #fff; }
-  .t-peach { background: linear-gradient(150deg, #fff1e6, #f5b997); color: #7c2d12; }
-
-  .p-row { display: flex; align-items: center; gap: 12px; padding: 0 14px; }
-  .p-row .dot { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(150deg, #ddd6fe, #a78bfa); flex: none; }
-  .p-row.alt .dot { background: linear-gradient(150deg, #fde3cf, #f5b997); }
-  .lines { display: grid; gap: 7px; flex: 1; }
-  .lines i { height: 7px; border-radius: 4px; background: rgba(28, 19, 48, 0.14); }
-  .lines i:first-child { width: 70%; background: rgba(28, 19, 48, 0.28); }
-  .lines i:last-child { width: 45%; }
-
-  .p-dock { display: flex; align-items: center; justify-content: space-around; border-radius: 26px; background: rgba(255, 255, 255, 0.6); }
-  .p-dock i { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(150deg, #ede9fe, #c4b5fd); }
-  .p-dock i:nth-child(2) { background: linear-gradient(150deg, #a78bfa, #7c3aed); }
-  .p-dock i:nth-child(3) { background: linear-gradient(150deg, #fff1e6, #f5b997); }
-  .p-bar { border-radius: 3px; background: var(--fg); opacity: 0.8; border: 0; box-shadow: none; }
-  .loader.live .p-bar { opacity: 0.8; }
-
-  .build {
+  .l-name {
     margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 8vw, 7rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .ch { display: inline-block; animation: ch-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards; }
+  @keyframes ch-rise { from { transform: translateY(105%) rotate(6deg); } }
+
+  .l-role { margin: 0.75rem 0 0; overflow: hidden; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 2rem); color: var(--accent); }
+  .l-role span { display: inline-block; animation: ch-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards; }
+  .l-role em { font-style: normal; color: var(--muted); }
+
+  .l-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .l-meta {
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.3rem;
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--muted);
+    animation: fade-in 0.6s ease 0.7s backwards;
+  }
+  @keyframes fade-in { from { opacity: 0; } }
+  .l-count {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(6rem, 24vw, 20rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
-    transition: opacity 0.3s ease;
+    color: var(--fg);
   }
-  .build-cmd { color: var(--accent); }
+  .l-count sup { font-size: 0.22em; vertical-align: top; margin-left: 0.1em; color: var(--accent); letter-spacing: 0; }
 
-  /* Beat 3: the phone opens into the site. */
-  .loader.launch { background-color: transparent; }
-  .loader.launch .l-orb, .loader.launch .build { opacity: 0; }
-  .loader.launch .device { transform: scale(var(--fill)); opacity: 0; }
-  .loader.live.launch .piece { opacity: 0; transition: opacity 0.35s ease; }
+  .l-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .l-rule span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
-  @media (max-width: 640px), (max-height: 760px) {
-    .device { zoom: 0.8; }
-  }
-  @media (max-width: 380px), (max-height: 600px) {
-    .device { zoom: 0.68; }
+  @media (max-width: 640px) {
+    .l-bottom { flex-direction: column; align-items: flex-start; }
+    .l-meta { margin: 0 0 0.5rem; }
+    .l-count { align-self: flex-end; }
   }
 </style>
