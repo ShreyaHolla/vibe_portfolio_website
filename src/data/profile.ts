@@ -144,8 +144,8 @@ export const achievements = [
     kind: 'Hackathon',
     title: 'Synchronoss Hackathon Jam Finalist',
     org: 'Synchronoss Technologies',
-    // Updated resume lists this as "Hackathon Jam 2025". TODO (Shreya): confirm the year.
-    year: '2025',
+    // Confirmed by Shreya: 2026 (the resume says 2025).
+    year: '2026',
     detail: 'Led a team to build DocSense, an AI document-intelligence feature for SyncDrive iOS (OCR, summarization, smart search and Ask AI), finishing as a finalist among 37 teams.',
     highlight: 'Finalist · 37 teams',
     link: '',
