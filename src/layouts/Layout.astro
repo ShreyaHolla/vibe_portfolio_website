@@ -30,6 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
   </head>
@@ -40,5 +41,39 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal sections as they scroll into view.
+      const els = document.querySelectorAll('.reveal');
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+
+      // 3D tilt on hover for cards (mouse only).
+      if (!reduce) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            el.style.setProperty('--ty', `${(x - 0.5) * 10}deg`);
+            el.style.setProperty('--tx', `${(0.5 - y) * 10}deg`);
+            el.style.setProperty('--gx', `${x * 100}%`);
+            el.style.setProperty('--gy', `${y * 100}%`);
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.setProperty('--tx', '0deg');
+            el.style.setProperty('--ty', '0deg');
+          });
+        });
+      }
+    </script>
   </body>
 </html>

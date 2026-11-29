@@ -200,3 +200,16 @@ img { max-width: 100%; display: block; }
 }
 .prose blockquote p:last-child { margin: 0; }
 .prose img { border-radius: var(--radius); border: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* Scroll reveal: content is visible by default; only hidden once JS is ready. */
+.reveal {
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.js .reveal:not(.in) {
+  opacity: 0;
+  transform: perspective(1200px) translateY(32px) rotateX(6deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal:not(.in) { opacity: 1; transform: none; }
+  .reveal { transition: none; }
+}

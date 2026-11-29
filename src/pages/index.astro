@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import WorkCard from '../components/WorkCard.astro';
+import HeroScene from '../components/HeroScene.astro';
 import { profile, highlights, skills, experience } from '../data/profile';
 
 const featured = (await getCollection('work', (e) => !e.data.draft && e.data.featured))
@@ -11,7 +12,9 @@ const job = experience[0];
 
 <Layout>
   <section class="hero">
-    <div class="container">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
       <p class="eyebrow">{profile.role} · {profile.location}</p>
       <h1>{profile.headline}</h1>
       <p class="lede">{profile.summary}</p>
@@ -21,10 +24,12 @@ const job = experience[0];
         <a class="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
       <p class="availability">{profile.availability}</p>
+      </div>
+      <HeroScene />
     </div>
   </section>
 
-  <section class="section stats-section" aria-label="Highlights">
+  <section class="section stats-section reveal" aria-label="Highlights">
     <div class="container">
       <dl class="stats">
         {highlights.map((h) => (
@@ -37,7 +42,7 @@ const job = experience[0];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="container">
       <div class="section-head">
         <h2>Selected work</h2>
@@ -49,7 +54,7 @@ const job = experience[0];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="container two-col">
       <div>
         <h2>Experience</h2>
@@ -67,7 +72,7 @@ const job = experience[0];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="container two-col">
       <div>
         <h2>Toolkit</h2>
@@ -83,7 +88,7 @@ const job = experience[0];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <div class="container cta">
       <h2>Building something on iOS?</h2>
       <p class="lede">I'm looking for my next role on a product team that cares about craft, architecture and shipping. Let's talk.</p>
@@ -96,9 +101,21 @@ const job = experience[0];
 </Layout>
 
 <style>
-  .hero { padding-block: 6rem 4rem; }
+  .hero { position: relative; padding-block: 4.5rem 3rem; overflow: hidden; }
+  .hero-glow {
+    position: absolute;
+    inset: -20% -10% auto 40%;
+    height: 120%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 18%, transparent), transparent);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 2rem; }
+  }
   .hero h1 {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
     max-width: 52rem;
     margin: 1rem 0 1.25rem;
   }
@@ -124,6 +141,13 @@ const job = experience[0];
   .stats dd { order: -1; }
   .stats dd { margin: 0; font-size: 2rem; font-weight: 650; letter-spacing: -0.03em; }
   .stats dt { color: var(--muted); font-size: 0.9375rem; }
+  .stats div {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transform-style: preserve-3d;
+  }
   .two-col { display: grid; gap: 1.5rem; }
   @media (min-width: 860px) { .two-col { grid-template-columns: 16rem 1fr; gap: 3rem; } }
   .two-col h2 { margin: 0; font-size: 1.75rem; }
