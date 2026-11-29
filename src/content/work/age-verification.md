@@ -1,11 +1,38 @@
 ---
-title: Age Verification rollout
-summary: Age Verification feature rollout.
+title: Age Verification Compliance
+summary: Shipped Apple's DeclaredAgeRange compliance APIs into Verizon Cloud's onboarding flow with zero disruption, behind feature flags.
 kind: Professional
 status: Shipped
-stack: [Swift, SwiftUI]
-order: 20
-draft: true   # Not on the resume yet. Fill in details, then set to false to publish.
+period: Dec 2025 – Present
+role: iOS Developer, Synchronoss
+platform: iOS · Verizon Cloud (App Store)
+stack: [Swift, async/await, Clean Architecture, Feature flags]
+outcome: Rolled out into onboarding with zero disruption to existing users.
+order: 3
+featured: true
 ---
 
-> **TODO (Shreya):** context, your role, architecture, key decisions, and any results you can share.
+## Context
+
+New age-assurance requirements meant Verizon Cloud's onboarding had to check a user's declared age range using Apple's DeclaredAgeRange APIs, without breaking the flow for millions of existing users.
+
+## What I did
+
+- Shipped **DeclaredAgeRange compliance APIs** into Verizon Cloud's onboarding flow with **zero disruption**.
+- Gated the rollout behind **feature flags** so it could be enabled gradually and switched off safely.
+- Built an **async/await-based verification service layer** that the onboarding flow calls.
+- Applied **Clean Architecture** with separate domain, data and presentation layers, isolating compliance logic so future regulatory changes stay contained.
+
+## Architecture
+
+```text
+Onboarding (presentation)
+        │
+        ▼
+AgeVerification use case (domain)   ◀── feature flag
+        │
+        ▼
+Verification service (data, async/await) ──▶ DeclaredAgeRange API
+```
+
+> **TODO (Shreya):** add how the flag rollout was staged and how edge cases (no response, declined, errors) are handled.

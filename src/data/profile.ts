@@ -16,11 +16,11 @@ export const profile = {
   headline:
     'I build modular, high-performance native iOS apps in Swift and SwiftUI, and turn monoliths into reusable SDKs.',
   summary:
-    'iOS Engineer with 3.5+ years of experience building native applications that serve millions of users. I work in Swift, SwiftUI and MVVM-C, with a focus on Swift Concurrency, Combine, GraphQL, code quality and system design. My SDK work on Verizon Protect contributed to a $1.2M revenue milestone.',
+    'Mid-senior iOS engineer with 4 years of experience building high-performance iOS apps used by millions. I work in Swift and SwiftUI with modular, testable architecture (MVVM, VIPER, Clean Architecture), have shipped AI-powered features (OCR, summarization, RAG-style Q&A), and my SDK work generated $1.2M in incremental revenue.',
 };
 
 export const highlights = [
-  { value: '3.5+ yrs', label: 'Shipping native iOS at scale' },
+  { value: '4 yrs', label: 'Shipping native iOS at scale' },
   { value: '$1.2M', label: 'Incremental revenue from the Locked Folder SDK' },
   { value: 'Millions', label: 'Of users on the apps I work on' },
   { value: '1st place', label: 'Synchronoss Innovation Jam 2024' },
@@ -30,55 +30,78 @@ export const highlights = [
 // items without an official logo get a monogram tile.
 export const toolkit = [
   {
-    group: 'Languages & UI',
+    group: 'Languages',
     items: [
       { name: 'Swift', icon: 'siSwift' },
+      { name: 'Objective-C', mono: 'Oc' },
+      { name: 'C++', icon: 'siCplusplus' },
+      { name: 'Python', icon: 'siPython' },
+      { name: 'JavaScript', icon: 'siJavascript' },
+    ],
+  },
+  {
+    group: 'iOS Frameworks',
+    items: [
       { name: 'SwiftUI', mono: 'UI' },
+      { name: 'UIKit', mono: 'UK' },
       { name: 'Combine', mono: 'Cb' },
-      { name: 'Swift Concurrency', mono: 'aw' },
-      { name: 'Core Animation', mono: 'CA' },
+      { name: 'Swift Concurrency & GCD', mono: 'aw' },
+      { name: 'Core Data', mono: 'CD' },
+      { name: 'MapKit', mono: 'Mk' },
+      { name: 'Push Notifications (APNs)', mono: 'PN' },
     ],
   },
   {
     group: 'Architecture',
     items: [
-      { name: 'MVVM-C', mono: 'MC' },
-      { name: 'Modular / SPM', mono: 'Pk' },
-      { name: 'Clean Architecture', mono: 'CL' },
+      { name: 'MVVM', mono: 'MV' },
       { name: 'VIPER', mono: 'VP' },
-      { name: 'SOLID', mono: 'SO' },
+      { name: 'Clean Architecture', mono: 'CL' },
+      { name: 'Modular Architecture', mono: 'Md' },
+      { name: 'SDK design & decoupling', mono: 'SD' },
     ],
   },
   {
-    group: 'Data & Network',
+    group: 'API, Data & Dependencies',
     items: [
-      { name: 'GraphQL', icon: 'siGraphql' },
-      { name: 'Apollo', icon: 'siApollographql' },
       { name: 'REST APIs', mono: '{}' },
-      { name: 'Core Data', mono: 'CD' },
-      { name: 'AES Encryption', mono: 'AE' },
+      { name: 'GraphQL', icon: 'siGraphql' },
+      { name: 'Apollo GraphQL', icon: 'siApollographql' },
+      { name: 'Swift Package Manager', mono: 'Pk' },
+      { name: 'CocoaPods', icon: 'siCocoapods' },
     ],
   },
   {
-    group: 'Tooling & Quality',
+    group: 'AI on Apple platforms',
     items: [
-      { name: 'Xcode & Instruments', icon: 'siXcode' },
-      { name: 'Firebase', icon: 'siFirebase' },
-      { name: 'Charles Proxy', icon: 'siCharles' },
+      { name: 'Apple Foundation Models', mono: 'FM' },
+      { name: 'Vision', mono: 'Vi' },
+      { name: 'Create ML', mono: 'ML' },
+      { name: 'Natural Language', mono: 'NL' },
+      { name: 'Claude (MCP, Agent Skills)', icon: 'siClaude' },
       { name: 'GitHub Copilot', icon: 'siGithubcopilot' },
-      { name: 'Claude', icon: 'siClaude' },
-      { name: 'Acoustic', mono: 'Ac' },
     ],
   },
   {
-    group: 'DevOps & Testing',
+    group: 'Testing & Quality',
     items: [
+      { name: 'XCTest & TDD', mono: 'XT' },
+      { name: 'UI Testing', mono: 'UT' },
+      { name: 'Instruments & Profiling', icon: 'siXcode' },
+      { name: 'Charles Proxy', icon: 'siCharles' },
+    ],
+  },
+  {
+    group: 'CI/CD & Tooling',
+    items: [
+      { name: 'GitHub Actions', icon: 'siGithubactions' },
       { name: 'Fastlane', icon: 'siFastlane' },
-      { name: 'App Store Connect', icon: 'siAppstore' },
       { name: 'TestFlight', mono: 'TF' },
-      { name: 'CI/CD', mono: 'CI' },
-      { name: 'XCTest & Swift Testing', mono: 'XT' },
-      { name: 'TDD', mono: 'TD' },
+      { name: 'App Store Connect', icon: 'siAppstore' },
+      { name: 'Firebase', icon: 'siFirebase' },
+      { name: 'Git', icon: 'siGit' },
+      { name: 'Jira', icon: 'siJira' },
+      { name: 'Figma', icon: 'siFigma' },
     ],
   },
 ];
@@ -93,12 +116,14 @@ export const experience = [
     period: 'Jul 2022 – Present',
     location: 'Bengaluru, India',
     points: [
-      'Architected modular features in SwiftUI and MVVM-C, keeping navigation fast and responsive across a wide range of iOS versions.',
-      'Built a reusable SDK for the Locked Folder feature, decoupled from a monolithic cloud app via SPM. Its integration into Verizon Protect generated $1.2M in incremental revenue.',
-      'Removed data races and improved UI responsiveness by moving multi-threaded work to Swift Concurrency (async/await, actors) and GCD.',
-      'Integrated GraphQL (Apollo) and REST APIs with backend engineers, using clean architecture to isolate the data layer.',
-      'Used Firebase and profiling tools to monitor crashes and drive architectural improvements for enterprise-grade stability.',
-      'Technical interviewer and mentor, assessing candidates on ARC, memory management and Swift internals.',
+      'Delivered modular iOS features for iPhone and iPad in Swift, SwiftUI and MVVM/VIPER, keeping quality high through structured reviews and XCTest coverage.',
+      'Decoupled the Locked Folder feature into a standalone SDK and integrated it via Swift Package Manager into Verizon Protect, generating $1.2M in incremental professional services revenue.',
+      'Translated Figma designs into reusable SwiftUI components aligned with Apple\'s Human Interface Guidelines.',
+      'Built REST and Apollo GraphQL data layers with caching and error handling to power dynamic app features.',
+      'Eliminated data races and improved responsiveness by adopting Swift Concurrency (async/await, actors, structured concurrency) and GCD.',
+      'Automated CI/CD with GitHub Actions and Fastlane for build, test and TestFlight distribution, coordinating releases across QA, design and product.',
+      'Refactored legacy Objective-C to modern Swift with dependency injection and protocol-oriented design for better testability.',
+      'Mentored junior engineers and interns through code reviews, design feedback and pair programming.',
     ],
   },
 ];
