@@ -1,0 +1,78 @@
+---
+// Small status pill shown when the connection drops (and briefly when it returns).
+---
+<div class="net" role="status" aria-live="polite" hidden></div>
+
+<script>
+  import { flushQueue, loadQueue } from '../scripts/contact-queue';
+
+  const el = document.querySelector<HTMLElement>('.net')!;
+  let timer: number | undefined;
+  const show = (text: string, tone: 'off' | 'on', ms?: number) => {
+    clearTimeout(timer);
+    el.textContent = text;
+    el.dataset.tone = tone;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('show'));
+    if (ms) timer = window.setTimeout(hide, ms);
+  };
+  const hide = () => { el.classList.remove('show'); timer = window.setTimeout(() => (el.hidden = true), 300); };
+
+  const offline = () => {
+    document.documentElement.classList.add('is-offline');
+    show("You're offline. The portfolio still works from saved pages.", 'off');
+  };
+  const online = async () => {
+    document.documentElement.classList.remove('is-offline');
+    const pending = loadQueue().length;
+    show(pending ? 'Back online. Sending your saved message…' : 'Back online.', 'on', 2500);
+    await flushQueue();
+  };
+
+  addEventListener('offline', offline);
+  addEventListener('online', online);
+  addEventListener('contact-queue-sent', () => show('Your saved message was sent.', 'on', 3500));
+  if (!navigator.onLine) offline(); else flushQueue();
+
+  // Register the service worker once the page (and intro) has loaded, so it never competes with them.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    const register = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if (document.readyState === 'complete') register(); else addEventListener('load', register);
+  }
+</script>
+
+<style>
+  .net {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    z-index: 90;
+    translate: -50% 1rem;
+    opacity: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink, #161616);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    box-shadow: 0 10px 30px -12px rgba(76, 29, 149, 0.35);
+    transition: opacity 300ms ease, translate 300ms ease;
+    max-width: calc(100vw - 2rem);
+    text-align: center;
+  }
+  .net.show { opacity: 1; translate: -50% 0; }
+  .net::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem; height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    vertical-align: 0.05em;
+    background: #d97706;
+  }
+  .net[data-tone='on']::before { background: #16a34a; }
+  @media (prefers-reduced-motion: reduce) { .net { transition: none; } }
+</style>

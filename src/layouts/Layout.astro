@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Loader from '../components/Loader.astro';
+import NetworkStatus from '../components/NetworkStatus.astro';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -52,6 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <NetworkStatus />
     <script>
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

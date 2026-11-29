@@ -199,6 +199,7 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
           <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
           <input type="hidden" name="_subject" value="Portfolio contact" />
           <button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button>
+          <p class="form-note" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -555,6 +556,10 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
   }
   .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .contact-form button { justify-self: start; cursor: pointer; margin-top: 0.25rem; }
+  .contact-form button[disabled] { opacity: 0.6; cursor: progress; }
+  .form-note { margin: 0; font-size: 0.875rem; line-height: 1.5; padding: 0.65rem 0.85rem; border-radius: 0.75rem; background: rgba(124, 58, 237, 0.08); }
+  .form-note[data-tone='ok'] { background: rgba(22, 163, 74, 0.1); }
+  .form-note[data-tone='warn'] { background: rgba(217, 119, 6, 0.12); }
 
   @media (prefers-reduced-motion: reduce) {
     .orb, .scroll-cue, .line > span, .hero-sub, .actions, .portrait-wrap { animation: none !important; }
@@ -564,7 +569,49 @@ const projectTones = ['#7c3aed', '#2d5a4a', '#c2410c', '#1c1330'];
 </style>
 
 <script>
+  import { enqueue, send } from '../scripts/contact-queue';
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Contact form: send in the background; if there's no connection, keep the
+  // message on this device and send it automatically once back online.
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  if (form) {
+    const note = form.querySelector<HTMLElement>('.form-note')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const say = (text: string, tone: 'ok' | 'warn' | 'info') => { note.textContent = text; note.dataset.tone = tone; note.hidden = false; };
+    const hint = () => { if (!navigator.onLine) say("You're offline. You can still write your message; it will be saved and sent when you're back online.", 'info'); else if (note.dataset.tone === 'info') note.hidden = true; };
+    addEventListener('online', hint);
+    addEventListener('offline', hint);
+    hint();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields: Record<string, string> = {};
+      new FormData(form).forEach((v, k) => { fields[k] = String(v); });
+      const message = { action: form.action, fields };
+
+      if (!navigator.onLine) {
+        enqueue(message);
+        form.reset();
+        say("You're offline, so your message is saved on this device. It will send automatically when you're back online.", 'warn');
+        return;
+      }
+      button.disabled = true;
+      const result = await send(message);
+      button.disabled = false;
+      if (result === 'sent') {
+        form.reset();
+        say("Thanks, your message has been sent. I'll get back to you soon.", 'ok');
+      } else if (result === 'network') {
+        enqueue(message);
+        form.reset();
+        say("The connection dropped, so your message is saved on this device. It will send automatically when you're back online.", 'warn');
+      } else {
+        say('Something went wrong sending your message. Please try again, or email me directly.', 'warn');
+      }
+    });
+  }
 
   // Rotating word in the headline.
   const rot = document.querySelector('[data-rotator]');
