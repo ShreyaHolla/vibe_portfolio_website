@@ -3,10 +3,11 @@
 
 export const profile = {
   name: 'Shreya V Holla',
-  role: 'iOS Engineer',
+  role: 'Software Engineer',
+  focus: 'iOS & AI',
   location: 'Bengaluru, India',
   // TODO: confirm relocation / remote preference wording for European roles.
-  availability: 'Open to iOS roles at product companies and startups, including in Europe.',
+  availability: 'Open to software engineering roles at product companies and startups, including in Europe.',
   email: 'shreyavholla@gmail.com',
   links: {
     // The resume lists github.com/shreyavholla; the active account appears to be ShreyaHolla. TODO: confirm.
@@ -14,9 +15,9 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/shreyavholla',
   },
   headline:
-    'I build modular, high-performance native iOS apps in Swift and SwiftUI, and turn monoliths into reusable SDKs.',
+    'Building polished products with Swift, SwiftUI and on-device AI, from native iOS apps used by millions to reusable SDKs and AI-powered web apps.',
   summary:
-    'Mid-senior iOS engineer with 4 years of experience building high-performance iOS apps used by millions. I work in Swift and SwiftUI with modular, testable architecture (MVVM, VIPER, Clean Architecture), have shipped AI-powered features (OCR, summarization, RAG-style Q&A), and my SDK work generated $1.2M in incremental revenue.',
+    'Software engineer with 4 years of experience building high-performance iOS apps used by millions. I work in Swift and SwiftUI with modular, testable architecture (MVVM, VIPER, Clean Architecture), have shipped AI-powered features (OCR, summarization, RAG-style Q&A), and my SDK work generated $1.2M in incremental revenue.',
 };
 
 export const highlights = [
