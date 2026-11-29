@@ -6,7 +6,7 @@ status: Planned
 role: Solo iOS engineer
 platform: iOS
 stack: [Swift, SwiftUI]
-order: 10
+order: 3
 ---
 
 > **Placeholder.** This page will hold the Tempo case study: architecture, system design and key decisions. Details to be added by Shreya.

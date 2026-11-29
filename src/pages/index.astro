@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import HeroScene from '../components/HeroScene.astro';
-import { profile, highlights, skills, experience } from '../data/profile';
+import Toolkit from '../components/Toolkit.astro';
+import { profile, highlights, experience, achievements } from '../data/profile';
 
-const featured = (await getCollection('work', (e) => !e.data.draft && e.data.featured))
-  .sort((a, b) => a.data.order - b.data.order);
+const published = (await getCollection('work', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const professionalWork = published.filter((e) => e.data.kind === 'Professional');
+const projects = published.filter((e) => e.data.kind !== 'Professional');
 const job = experience[0];
 ---
 
@@ -19,8 +21,8 @@ const job = experience[0];
       <h1>{profile.headline}</h1>
       <p class="lede">{profile.summary}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/work">See my work</a>
-        <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+        <a class="btn btn-primary" href="#projects">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
         <a class="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
       <p class="availability">{profile.availability}</p>
@@ -42,60 +44,116 @@ const job = experience[0];
     </div>
   </section>
 
-  <section class="section reveal">
+  <section id="professional" class="section reveal">
     <div class="container">
       <div class="section-head">
-        <h2>Selected work</h2>
-        <a href="/work">All projects →</a>
+        <div>
+          <p class="eyebrow">01 · Professional</p>
+          <h2>Professional experience</h2>
+        </div>
+        <a href="/about">Full background →</a>
       </div>
-      <div class="grid">
-        {featured.map((entry) => <WorkCard entry={entry} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal">
-    <div class="container two-col">
-      <div>
-        <h2>Experience</h2>
-      </div>
-      <div>
-        <div class="job-head">
-          <h3>{job.title} · {job.company}</h3>
-          <span class="eyebrow">{job.period}</span>
+      <div class="job">
+        <div class="job-meta">
+          <div class="logo-mark" aria-hidden="true">S</div>
+          <div>
+            <h3>{job.title}</h3>
+            <p class="muted">{job.company} · {job.location}</p>
+            <p class="eyebrow">{job.period}</p>
+          </div>
         </div>
         <ul class="points">
           {job.points.map((p) => <li>{p}</li>)}
         </ul>
-        <a class="link" href="/about">Full background →</a>
+      </div>
+      <h3 class="sub-head">Key work at Synchronoss</h3>
+      <div class="grid">
+        {professionalWork.map((entry) => <WorkCard entry={entry} />)}
       </div>
     </div>
   </section>
 
-  <section class="section reveal">
-    <div class="container two-col">
-      <div>
-        <h2>Toolkit</h2>
+  <section id="achievements" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Achievements</p>
+          <h2>Hackathons & awards</h2>
+        </div>
       </div>
-      <div class="skills">
-        {skills.map((s) => (
-          <div class="skill-row">
-            <p class="eyebrow">{s.group}</p>
-            <ul class="chips">{s.items.map((i) => <li class="chip">{i}</li>)}</ul>
-          </div>
+      <div class="grid achievements">
+        {achievements.map((a) => (
+          <a href={a.link} class="achievement" data-tilt>
+            <div class="ach-top">
+              <span class="eyebrow">{a.kind}{a.year && ` · ${a.year}`}</span>
+              <span class="badge">{a.highlight}</span>
+            </div>
+            <h3>{a.title}</h3>
+            <p class="muted small">{a.org}</p>
+            <p class="ach-detail">{a.detail}</p>
+            {a.todo && <p class="todo">TODO (Shreya): {a.todo}</p>}
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section reveal">
-    <div class="container cta">
-      <h2>Building something on iOS?</h2>
-      <p class="lede">I'm looking for my next role on a product team that cares about craft, architecture and shipping. Let's talk.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a class="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
+  <section id="projects" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · Projects</p>
+          <h2>Things I'm building</h2>
+        </div>
+        <a href="/work">All case studies →</a>
       </div>
+      <div class="grid">
+        {projects.map((entry) => <WorkCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 · Toolkit</p>
+          <h2>What I work with</h2>
+        </div>
+      </div>
+      <Toolkit />
+    </div>
+  </section>
+
+  <section id="contact" class="section reveal">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">05 · Contact</p>
+        <h2>Let's build something on iOS.</h2>
+        <p class="lede">I'm looking for my next role on a product team that cares about craft, architecture and shipping. The fastest way to reach me is email.</p>
+        <ul class="contact-list">
+          <li><span class="eyebrow">Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><span class="eyebrow">LinkedIn</span><a href={profile.links.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/shreyavholla</a></li>
+          <li><span class="eyebrow">GitHub</span><a href={profile.links.github} target="_blank" rel="noreferrer">github.com/ShreyaHolla</a></li>
+          <li><span class="eyebrow">Based in</span><span>{profile.location}</span></li>
+        </ul>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/mvzbyedj" method="POST">
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <input type="hidden" name="_subject" value="Portfolio contact" />
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
     </div>
   </section>
 </Layout>
@@ -133,13 +191,13 @@ const job = experience[0];
   .stats-section { padding-block: 2.5rem; }
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
     gap: 1.5rem;
     margin: 0;
   }
   .stats div { display: flex; flex-direction: column; gap: 0.25rem; }
   .stats dd { order: -1; }
-  .stats dd { margin: 0; font-size: 2rem; font-weight: 650; letter-spacing: -0.03em; }
+  .stats dd { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 650; letter-spacing: -0.03em; }
   .stats dt { color: var(--muted); font-size: 0.9375rem; }
   .stats div {
     padding: 1.25rem;
@@ -148,6 +206,82 @@ const job = experience[0];
     background: var(--surface);
     transform-style: preserve-3d;
   }
+  .section-head h2 { margin-top: 0.4rem; }
+  section[id] { scroll-margin-top: 4rem; }
+  .muted { color: var(--muted); margin: 0; }
+  .small { font-size: 0.875rem; }
+  .job {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  @media (min-width: 860px) { .job { grid-template-columns: 18rem 1fr; } }
+  .job-meta { display: flex; gap: 1rem; align-items: flex-start; }
+  .job-meta h3 { margin: 0 0 0.2rem; font-size: 1.125rem; }
+  .job-meta .eyebrow { margin: 0.5rem 0 0; }
+  .logo-mark {
+    flex: none;
+    display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem;
+    border-radius: 12px;
+    background: var(--fg); color: var(--bg);
+    font-weight: 700;
+  }
+  .job .points { margin: 0; }
+  .sub-head { font-size: 1.125rem; margin: 2.5rem 0 1rem; }
+  .achievement {
+    display: flex; flex-direction: column; gap: 0.4rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+      var(--surface);
+    transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    transition: transform 250ms ease, border-color 150ms ease;
+  }
+  .achievement:hover { border-color: var(--accent); }
+  .achievement h3 { margin: 0.5rem 0 0; font-size: 1.2rem; }
+  .ach-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .badge {
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.2rem 0.6rem; border-radius: 999px;
+    background: var(--accent); color: #fff;
+  }
+  .ach-detail { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .todo {
+    margin: 0.5rem 0 0; font-size: 0.8125rem;
+    padding: 0.5rem 0.7rem; border-radius: 8px;
+    border-left: 3px solid var(--warn);
+    background: color-mix(in srgb, var(--warn) 10%, transparent);
+  }
+  .contact { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .contact { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .contact h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin: 0.4rem 0 0.75rem; }
+  .contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.9rem; }
+  .contact-list li { display: grid; gap: 0.1rem; }
+  .contact-list a { font-weight: 500; }
+  .contact-list a:hover { color: var(--accent); }
+  .contact-form {
+    display: grid; gap: 1rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .contact-form label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 500; }
+  .contact-form input, .contact-form textarea {
+    font: inherit; font-size: 1rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg); color: var(--fg);
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .contact-form button { justify-self: start; cursor: pointer; }
   .two-col { display: grid; gap: 1.5rem; }
   @media (min-width: 860px) { .two-col { grid-template-columns: 16rem 1fr; gap: 3rem; } }
   .two-col h2 { margin: 0; font-size: 1.75rem; }

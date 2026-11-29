@@ -26,13 +26,65 @@ export const highlights = [
   { value: '1st place', label: 'Synchronoss Innovation Jam 2024' },
 ];
 
-export const skills = [
-  { group: 'Languages & UI', items: ['Swift', 'SwiftUI', 'Core Animation', 'Combine', 'Swift Concurrency'] },
-  { group: 'Architecture', items: ['MVVM-C (Coordinators)', 'Modular Architecture', 'VIPER', 'Clean Architecture', 'SOLID'] },
-  { group: 'Data & Network', items: ['GraphQL (Apollo)', 'REST APIs', 'Core Data', 'Offline Caching', 'AES Encryption'] },
-  { group: 'Tooling & Quality', items: ['SPM', 'Firebase', 'Acoustic', 'Charles Proxy', 'Xcode Instruments', 'AI pair programming'] },
-  { group: 'DevOps & Testing', items: ['Fastlane', 'CI/CD', 'XCTest', 'Swift Testing', 'TDD', 'App Store Connect', 'TestFlight'] },
+// Toolkit shown with logos on the home page. `icon` is a simple-icons export name;
+// items without an official logo get a monogram tile.
+export const toolkit = [
+  {
+    group: 'Languages & UI',
+    items: [
+      { name: 'Swift', icon: 'siSwift' },
+      { name: 'SwiftUI', mono: 'UI' },
+      { name: 'Combine', mono: 'Cb' },
+      { name: 'Swift Concurrency', mono: 'aw' },
+      { name: 'Core Animation', mono: 'CA' },
+    ],
+  },
+  {
+    group: 'Architecture',
+    items: [
+      { name: 'MVVM-C', mono: 'MC' },
+      { name: 'Modular / SPM', mono: 'Pk' },
+      { name: 'Clean Architecture', mono: 'CL' },
+      { name: 'VIPER', mono: 'VP' },
+      { name: 'SOLID', mono: 'SO' },
+    ],
+  },
+  {
+    group: 'Data & Network',
+    items: [
+      { name: 'GraphQL', icon: 'siGraphql' },
+      { name: 'Apollo', icon: 'siApollographql' },
+      { name: 'REST APIs', mono: '{}' },
+      { name: 'Core Data', mono: 'CD' },
+      { name: 'AES Encryption', mono: 'AE' },
+    ],
+  },
+  {
+    group: 'Tooling & Quality',
+    items: [
+      { name: 'Xcode & Instruments', icon: 'siXcode' },
+      { name: 'Firebase', icon: 'siFirebase' },
+      { name: 'Charles Proxy', icon: 'siCharles' },
+      { name: 'GitHub Copilot', icon: 'siGithubcopilot' },
+      { name: 'Claude', icon: 'siClaude' },
+      { name: 'Acoustic', mono: 'Ac' },
+    ],
+  },
+  {
+    group: 'DevOps & Testing',
+    items: [
+      { name: 'Fastlane', icon: 'siFastlane' },
+      { name: 'App Store Connect', icon: 'siAppstore' },
+      { name: 'TestFlight', mono: 'TF' },
+      { name: 'CI/CD', mono: 'CI' },
+      { name: 'XCTest & Swift Testing', mono: 'XT' },
+      { name: 'TDD', mono: 'TD' },
+    ],
+  },
 ];
+
+// Flat list kept for the About page.
+export const skills = toolkit.map((g) => ({ group: g.group, items: g.items.map((i) => i.name) }));
 
 export const experience = [
   {
@@ -51,16 +103,39 @@ export const experience = [
   },
 ];
 
-export const awards = [
+export const achievements = [
   {
+    kind: 'Hackathon',
     title: 'Innovation Jam 2024 Champion',
-    detail: 'Led my team to 1st place at the Synchronoss Innovation Jam with TravelVault, a personal cloud for travel documents, itineraries and memories.',
+    org: 'Synchronoss Technologies',
+    year: '2024',
+    detail: 'Led my team to 1st place with TravelVault, a personal cloud that integrates with travel apps to securely store travel documents, itineraries and memories.',
+    highlight: '1st place',
+    link: '/work/travelvault',
   },
   {
+    kind: 'Hackathon',
+    title: 'GoDaddy Inclusive Innovation Hackathon',
+    org: 'GoDaddy',
+    year: '2026',
+    detail: 'Built Liaisa, an AI liaison that answers small-business enquiries and drafts quotes for the owner to approve. Live at liaisa.co.in.',
+    highlight: 'Built & shipped',
+    link: '/work/liaisa',
+    todo: 'Add the result (placement, finalist, etc.) if there is one.',
+  },
+  {
+    kind: 'Award',
     title: 'SyncXcellence Award',
+    org: 'Synchronoss Technologies',
+    year: '',
     detail: 'For decoupling the Private Folder SDK and delivering custom provisioning and authentication that generated $1.2M in incremental professional services revenue.',
+    highlight: '$1.2M impact',
+    link: '/work/locked-folder-sdk',
   },
 ];
+
+// Kept for the About page.
+export const awards = achievements.map((a) => ({ title: a.title, detail: a.detail }));
 
 export const education = {
   degree: 'B.E. in Information Science',
