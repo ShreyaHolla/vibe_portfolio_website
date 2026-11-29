@@ -10,7 +10,7 @@ export const profile = {
   email: 'shreyavholla@gmail.com',
   // Formspree form ID for the contact form. Where messages are delivered is set in the
   // Formspree dashboard (form Settings -> target email), not here.
-  formspreeId: 'mvzbyedj',
+  formspreeId: 'maeozgoj',
   links: {
     // Confirmed by Shreya.
     github: 'https://github.com/ShreyaHolla',
