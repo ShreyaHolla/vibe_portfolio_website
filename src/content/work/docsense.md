@@ -8,7 +8,7 @@ role: Project team member
 platform: SyncDrive (cross-platform prototype)
 stack: [Swift, SwiftUI, OCR, LLM summarisation, Grounded Q&A]
 outcome: Reached the final round (finalist among 37 teams).
-tone: "#4c1d95"
+tone: "#5a4632"
 order: 3
 featured: true
 ---

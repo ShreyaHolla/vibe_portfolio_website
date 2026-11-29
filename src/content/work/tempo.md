@@ -6,7 +6,7 @@ status: In progress
 role: Solo iOS engineer
 platform: iOS
 stack: [Swift, SwiftUI]
-tone: "#c2410c"
+tone: "#a65a2c"
 order: 4
 ---
 
