@@ -119,9 +119,8 @@ export const achievements = [
     org: 'GoDaddy',
     year: '2026',
     detail: 'Built Liaisa, an AI liaison that answers small-business enquiries and drafts quotes for the owner to approve. Live at liaisa.co.in.',
-    highlight: 'Built & shipped',
+    highlight: 'Live · in evaluation',
     link: '/work/liaisa',
-    todo: 'Add the result (placement, finalist, etc.) if there is one.',
   },
   {
     kind: 'Award',

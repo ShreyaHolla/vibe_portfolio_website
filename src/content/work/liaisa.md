@@ -7,7 +7,7 @@ period: Nov 2026
 role: Builder
 platform: Web · Node.js
 stack: [Node.js, Express, Claude API, EJS, zod]
-outcome: Live at liaisa.co.in with a demo business anyone can try.
+outcome: Submitted and live at liaisa.co.in. Hackathon evaluation in progress.
 links:
   - { label: Live app, href: https://liaisa.co.in }
   - { label: Try the demo enquiry, href: https://liaisa.co.in/b/mehfil-kitchen/enquire }
@@ -58,5 +58,3 @@ Customer ──▶ Liaisa agent (Claude + 2 tools)
 - Full test suite runs against the mock AI; the pricing engine has 100% branch coverage.
 - A separate live eval measures the agent against the real model, including cost per enquiry.
 - Strict Content Security Policy with no inline scripts or styles.
-
-> **TODO (Shreya):** add the hackathon result, if any, and a screenshot or two.

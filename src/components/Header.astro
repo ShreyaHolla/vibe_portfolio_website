@@ -6,28 +6,23 @@ const navLinks = [
   { href: '/#achievements', label: 'Achievements' },
   { href: '/#projects', label: 'Projects' },
   { href: '/#toolkit', label: 'Toolkit' },
-  { href: '/#contact', label: 'Contact' },
 ];
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="logo">{profile.name}<span class="logo-role">{profile.role}</span></a>
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label={`${profile.name}, home`}>
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Shreya V Holla</span>
+    </a>
     <nav aria-label="Primary">
       <ul class="nav">
-        {navLinks.map((l) => {
-          const active = l.href === '/#projects' && path.startsWith('/work');
-          return (
-            <li>
-              <a href={l.href} class:list={['nav-link', { active }]} aria-current={active ? 'page' : undefined}>
-                {l.label}
-              </a>
-            </li>
-          );
-        })}
+        {navLinks.map((l) => (
+          <li><a href={l.href} class="pill">{l.label}</a></li>
+        ))}
       </ul>
     </nav>
+    <a href="/#contact" class="pill pill-cta">Contact</a>
   </div>
 </header>
 
@@ -35,51 +30,66 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: saturate(180%) blur(14px);
-    border-bottom: 1px solid var(--border);
+    z-index: 20;
+    padding: 0.9rem 1.25rem;
+    transition: background 300ms var(--ease), box-shadow 300ms var(--ease);
+  }
+  .site-header.scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--border);
   }
   .header-inner {
+    max-width: var(--maxw);
+    margin-inline: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    height: 3.5rem;
   }
   .logo {
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    display: flex;
+    display: inline-flex;
+    align-items: center;
     gap: 0.6rem;
-    align-items: baseline;
+    margin-right: auto;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .logo-role {
-    font-weight: 400;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-  @media (max-width: 900px) {
-    .logo-role { display: none; }
-  }
-  @media (max-width: 760px) {
-    /* Keep the header to the essentials on phones. */
-    .nav li:not(:nth-child(3)):not(:nth-child(5)) { display: none; }
+  .logo-mark {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 0%, #fbd5ff, var(--accent));
   }
   .nav {
     display: flex;
-    gap: 1.25rem;
+    gap: 0.35rem;
     list-style: none;
     margin: 0;
-    padding: 0;
-    font-size: 0.9375rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+    border: 1px solid var(--border);
   }
-  .nav-link {
-    color: var(--muted);
-    transition: color 120ms ease;
-  }
-  .nav-link:hover,
-  .nav-link.active {
+  .pill {
+    display: inline-block;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
     color: var(--fg);
+    transition: background 200ms var(--ease), color 200ms var(--ease);
+  }
+  .nav .pill:hover { background: var(--fg); color: var(--bg); }
+  .pill-cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.6rem 1.15rem;
+  }
+  .pill-cta:hover { background: var(--accent-deep); }
+  @media (max-width: 860px) {
+    nav { display: none; }
   }
 </style>

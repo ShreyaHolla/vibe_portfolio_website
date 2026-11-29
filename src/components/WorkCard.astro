@@ -8,76 +8,73 @@ const { entry } = Astro.props;
 const d = entry.data;
 ---
 
-<a href={`/work/${entry.id}`} class="card" data-tilt>
+<a href={`/work/${entry.id}`} class="card">
   <div class="card-top">
-    <span class="eyebrow">{d.kind}</span>
+    <span class="eyebrow">{d.kind}{d.period && ` · ${d.period}`}</span>
     <span class:list={['status', d.status.toLowerCase().replace(' ', '-')]}>{d.status}</span>
   </div>
   <h3>{d.title}</h3>
   <p class="summary">{d.summary}</p>
   {d.outcome && <p class="outcome">{d.outcome}</p>}
-  {d.stack.length > 0 && (
-    <ul class="chips">
-      {d.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}
-    </ul>
-  )}
-  <span class="more">Read case study →</span>
+  <div class="card-foot">
+    {d.stack.length > 0 && (
+      <ul class="chips">
+        {d.stack.slice(0, 4).map((s) => <li class="chip">{s}</li>)}
+      </ul>
+    )}
+    <span class="go" aria-hidden="true">→</span>
+  </div>
 </a>
 
 <style>
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
+    gap: 0.9rem;
+    padding: 1.75rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
-    transition: border-color 150ms ease, transform 250ms ease, box-shadow 250ms ease;
     height: 100%;
-    transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
-    transform-style: preserve-3d;
-    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 400ms var(--ease), box-shadow 400ms var(--ease), border-color 400ms var(--ease);
   }
-  .card::after {
+  .card::before {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%);
+    inset: auto -20% -60% auto;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.18), transparent 65%);
+    z-index: -1;
+    transform: scale(0.6);
     opacity: 0;
-    transition: opacity 250ms ease;
-    pointer-events: none;
+    transition: transform 600ms var(--ease), opacity 600ms var(--ease);
   }
   .card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--accent) 45%, transparent);
+    transform: translateY(-6px);
+    border-color: rgba(124, 58, 237, 0.45);
+    box-shadow: 0 30px 60px -30px rgba(28, 19, 48, 0.35);
   }
-  .card:hover::after { opacity: 1; }
-  .card h3 { transform: translateZ(24px); }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .card:hover::before { transform: scale(1); opacity: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  h3 { margin: 0.25rem 0 0; font-size: 1.6rem; }
+  .summary { margin: 0; color: var(--muted); }
+  .outcome { margin: 0; font-weight: 500; font-size: 0.9375rem; }
+  .card-foot { margin-top: auto; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--fg);
+    font-size: 1.1rem;
+    transition: background 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
   }
-  h3 {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-  .summary {
-    margin: 0;
-    color: var(--muted);
-  }
-  .outcome {
-    margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
-  }
-  .more {
-    margin-top: auto;
-    padding-top: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
+  .card:hover .go { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(-45deg); }
 </style>
