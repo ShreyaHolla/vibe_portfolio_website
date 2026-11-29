@@ -1,37 +1,138 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
-import Newsletter from '../components/Newsletter.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { profile, highlights, skills, experience } from '../data/profile';
+
+const featured = (await getCollection('work', (e) => !e.data.draft && e.data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+const job = experience[0];
 ---
 
-<Layout
-  title="Home – Shreya V Holla"
-  description="Designer & developer crafting thoughtful, minimal digital experiences."
->
-  <section class="section hero" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <span>Portfolio</span>
-        <span aria-hidden="true">•</span>
-        <span>Designer & Developer</span>
+<Layout>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{profile.role} · {profile.location}</p>
+      <h1>{profile.headline}</h1>
+      <p class="lede">{profile.summary}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/work">See my work</a>
+        <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+        <a class="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
+      <p class="availability">{profile.availability}</p>
+    </div>
+  </section>
 
-      <div>
-        <p class="hero-kicker">Based in wherever-you-like</p>
-        <h1 id="hero-title" class="hero-title">Designer &amp; Developer</h1>
-        <p class="hero-subtitle">
-          I build thoughtful digital experiences that balance clear typography,
-          calm interfaces, and considered interaction.
-        </p>
+  <section class="section stats-section" aria-label="Highlights">
+    <div class="container">
+      <dl class="stats">
+        {highlights.map((h) => (
+          <div>
+            <dt>{h.label}</dt>
+            <dd>{h.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <a href="/work">All projects →</a>
       </div>
-
-      <div class="hero-actions">
-        <Button href="/about">About Shreya</Button>
-        <Button href="#newsletter" variant="secondary">Join the newsletter</Button>
+      <div class="grid">
+        {featured.map((entry) => <WorkCard entry={entry} />)}
       </div>
     </div>
   </section>
 
-  <Newsletter id="newsletter" />
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Experience</h2>
+      </div>
+      <div>
+        <div class="job-head">
+          <h3>{job.title} · {job.company}</h3>
+          <span class="eyebrow">{job.period}</span>
+        </div>
+        <ul class="points">
+          {job.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <a class="link" href="/about">Full background →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Toolkit</h2>
+      </div>
+      <div class="skills">
+        {skills.map((s) => (
+          <div class="skill-row">
+            <p class="eyebrow">{s.group}</p>
+            <ul class="chips">{s.items.map((i) => <li class="chip">{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta">
+      <h2>Building something on iOS?</h2>
+      <p class="lede">I'm looking for my next role on a product team that cares about craft, architecture and shipping. Let's talk.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a class="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
+<style>
+  .hero { padding-block: 6rem 4rem; }
+  .hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    max-width: 52rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .availability { margin-top: 1.5rem; font-size: 0.9375rem; color: var(--muted); }
+  .availability::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem; height: 0.5rem;
+    border-radius: 50%;
+    background: var(--ok);
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  .stats-section { padding-block: 2.5rem; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .stats div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .stats dd { order: -1; }
+  .stats dd { margin: 0; font-size: 2rem; font-weight: 650; letter-spacing: -0.03em; }
+  .stats dt { color: var(--muted); font-size: 0.9375rem; }
+  .two-col { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .two-col { grid-template-columns: 16rem 1fr; gap: 3rem; } }
+  .two-col h2 { margin: 0; font-size: 1.75rem; }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+  .job-head h3 { margin: 0; font-size: 1.125rem; }
+  .points { padding-left: 1.1rem; color: var(--muted); }
+  .points li { margin-bottom: 0.5rem; }
+  .link { color: var(--accent); font-weight: 500; }
+  .skills { display: grid; gap: 1.25rem; }
+  .skill-row .eyebrow { margin: 0 0 0.5rem; }
+  .cta h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin: 0 0 0.75rem; }
+</style>

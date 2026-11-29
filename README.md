@@ -1,43 +1,30 @@
-# Astro Starter Kit: Minimal
+# Shreya V Holla – Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal portfolio built with [Astro](https://astro.build), deployed on Vercel.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm install`     | Install dependencies                    |
+| `npm run dev`     | Dev server at `localhost:4321`          |
+| `npm run build`   | Build the static site to `./dist/`      |
+| `npm run preview` | Preview the production build            |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Editing content
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- **Profile, skills, experience, awards:** `src/data/profile.ts`
+- **Case studies:** one Markdown file per project in `src/content/work/`
+- **Résumé download:** drop `resume.pdf` into `public/` and the About page shows a download button
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Adding a case study
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Copy `src/content/work/_template.md` to `src/content/work/<slug>.md` (files starting with `_` are ignored).
+2. Fill in the frontmatter (`kind`, `status`, `stack`, `outcome`, `links`, `order`, `featured`).
+3. Write the sections: Context, Architecture, System design, Key decisions, Testing & delivery, Results.
+   Use a ```` ```text ```` block for simple diagrams, or put images in `public/work/<slug>/` and reference them as `/work/<slug>/diagram.png`.
+4. Set `draft: false` to publish. `featured: true` shows it on the home page.
 
-Any static assets, like images, can be placed in the `public/` directory.
+The page appears at `/work/<slug>`.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Search for `TODO (Shreya)` to find content that still needs real details.

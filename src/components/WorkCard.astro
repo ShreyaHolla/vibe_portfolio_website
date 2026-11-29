@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<a href={`/work/${entry.id}`} class="card">
+  <div class="card-top">
+    <span class="eyebrow">{d.kind}</span>
+    <span class:list={['status', d.status.toLowerCase().replace(' ', '-')]}>{d.status}</span>
+  </div>
+  <h3>{d.title}</h3>
+  <p class="summary">{d.summary}</p>
+  {d.outcome && <p class="outcome">{d.outcome}</p>}
+  {d.stack.length > 0 && (
+    <ul class="chips">
+      {d.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}
+    </ul>
+  )}
+  <span class="more">Read case study →</span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 150ms ease, transform 150ms ease;
+    height: 100%;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .summary {
+    margin: 0;
+    color: var(--muted);
+  }
+  .outcome {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>

@@ -1,92 +1,104 @@
 ---
+import fs from 'node:fs';
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
+import { profile, experience, awards, education, skills } from '../data/profile';
+
+// Drop a resume.pdf into /public to show the download button.
+const hasResume = fs.existsSync(new URL('../../public/resume.pdf', import.meta.url));
 ---
 
-<Layout
-  title="About – Shreya V Holla"
-  description="Learn more about Shreya V Holla – designer & developer focused on thoughtful, minimal digital products."
->
-  <section class="section" aria-labelledby="about-heading">
-    <div class="container stack-lg">
-      <header>
-        <p class="hero-kicker">About</p>
-        <h1 id="about-heading" class="section-heading">Behind the portfolio</h1>
-        <p class="section-subtext">
-          This is placeholder copy about Shreya. Swap it with your story: how you
-          think about design, why you build the way you do, and what you value in
-          collaborations.
+<Layout title="About – Shreya V Holla" description={profile.summary}>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1 class="page-title">Hi, I'm Shreya.</h1>
+      <div class="intro">
+        <p class="lede">{profile.summary}</p>
+        <p class="lede">
+          I care about clean module boundaries, predictable concurrency and code that's easy for the next
+          engineer to change. I also interview and mentor iOS engineers, mostly on ARC, memory management and Swift internals.
         </p>
-      </header>
+        <!-- TODO (Shreya): add a short personal paragraph: what you want to build next and what kind of team you're looking for. -->
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>Email me</a>
+        <a class="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
+        {hasResume && <a class="btn" href="/resume.pdf">Download résumé</a>}
+      </div>
+    </div>
+  </section>
 
-      <div class="about-grid">
-        <div class="stack-lg">
-          <div class="surface">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel
-              porttitor nunc. Vivamus posuere justo mauris, quis facilisis lorem
-              vehicula eu. Phasellus hendrerit nisl id dolor dignissim, vitae
-              tristique sem tempor.
-            </p>
-            <p>
-              Integer posuere, sapien a ultrices volutpat, nibh leo molestie
-              sapien, vitae lacinia sem felis vel mauris. Donec ac urna a arcu
-              finibus consectetur. Donec ultricies augue sed sapien mattis,
-              gravida aliquam erat malesuada.
-            </p>
-            <p>
-              Use this section to talk about what lights you up: thoughtful
-              typography, systems thinking, collaboration, or anything else that
-              feels like you.
-            </p>
+  <section class="section">
+    <div class="container two-col">
+      <h2>Experience</h2>
+      <div>
+        {experience.map((job) => (
+          <div class="item">
+            <div class="item-head">
+              <h3>{job.title} · {job.company}</h3>
+              <span class="eyebrow">{job.period} · {job.location}</span>
+            </div>
+            <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul>
           </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-          <section aria-labelledby="skills-heading">
-            <h2 id="skills-heading" class="section-heading" style="font-size: 1.4rem;">
-              Skills &amp; focus
-            </h2>
-            <p class="section-subtext">
-              A quick snapshot of the spaces you like to work in.
-            </p>
-
-            <div class="tag-list" style="margin-top: 1rem;">
-              <span class="tag">Product design</span>
-              <span class="tag">Interface design</span>
-              <span class="tag">Design systems</span>
-              <span class="tag">Frontend development</span>
-              <span class="tag">Prototyping</span>
-              <span class="tag">Accessibility-minded</span>
-            </div>
-          </section>
-        </div>
-
-        <aside aria-label="Portrait placeholder">
-          <div class="about-photo" role="img" aria-label="Placeholder portrait area">
-            <div class="about-photo-label">
-              Future photo of Shreya lives here.
-            </div>
+  <section class="section">
+    <div class="container two-col">
+      <h2>Awards</h2>
+      <div>
+        {awards.map((a) => (
+          <div class="item">
+            <h3>{a.title}</h3>
+            <p class="muted">{a.detail}</p>
           </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-          <section
-            aria-labelledby="availability-heading"
-            style="margin-top: 1.8rem;"
-          >
-            <h2 id="availability-heading" class="section-heading" style="font-size: 1.2rem;">
-              Currently open to
-            </h2>
-            <ul style="margin: 0.8rem 0 0; padding-left: 1.1rem; font-size: 0.95rem;">
-              <li>Thoughtful product teams and studios</li>
-              <li>Independent client collaborations</li>
-              <li>Speaking, teaching, and mentoring</li>
-            </ul>
+  <section class="section">
+    <div class="container two-col">
+      <h2>Skills</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div>
+            <p class="eyebrow">{s.group}</p>
+            <ul class="chips">{s.items.map((i) => <li class="chip">{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-            <div style="margin-top: 1.4rem;">
-              <Button href="mailto:hello@example.com">Start a conversation</Button>
-            </div>
-          </section>
-        </aside>
+  <section class="section">
+    <div class="container two-col">
+      <h2>Education</h2>
+      <div class="item">
+        <h3>{education.degree}</h3>
+        <p class="muted">{education.school} · {education.period}</p>
       </div>
     </div>
   </section>
 </Layout>
 
+<style>
+  .page-title { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1.25rem; }
+  .intro { display: grid; gap: 0.25rem; }
+  .intro .lede { margin: 0 0 0.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .two-col { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .two-col { grid-template-columns: 16rem 1fr; gap: 3rem; } }
+  .two-col h2 { margin: 0; font-size: 1.5rem; }
+  .item + .item { margin-top: 2rem; }
+  .item h3 { margin: 0 0 0.25rem; font-size: 1.125rem; }
+  .item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+  .points { padding-left: 1.1rem; color: var(--muted); }
+  .points li { margin-bottom: 0.5rem; }
+  .muted { color: var(--muted); margin: 0; }
+  .skills { display: grid; gap: 1.25rem; }
+  .skills .eyebrow { margin: 0 0 0.5rem; }
+</style>
